@@ -1,0 +1,129 @@
+
+Корпус: aquarius std s20 s36  2100303045901-0001
+-----------------------------------------------------------------------
+Мать: foxconn n15235
+https://www.syl.ru/article/340633/sistemnaya-plata-foxconn-n-harakteristiki-spetsifikatsii-i-prochie-vajnyie-osobennosti
+https://uzzer.ru/infusions/articles/articles.php?article_id=3
+БИОС - PhoenixBios D686 BIOS 327807252
+Проц: Intel Core2 Duo  2.93GHz  x86_64 E7500
+Socket: LGA775
+Поддержка процессоров: Intel Core2 Quad/Core2 Duo/Pentium Dual-Core/Celeron Dual-core/Celeron
+Максимальный объем ОЗУ: 4 Гб
+Тип: DDR2 DIMM 2 шт
+SATA2: четыре разъема синего цвета
+Audio device: Intel Corporation NM10/ICH7 Family High Definition Audio Controller (rev 01) аудиокодек ALC662
+PCI Express x16: 1 слот поддержка пропускной способности 4 ГБ/с (8 ГБ/с одновременно) видеокарта
+PCI Express x1: 1 слот  поддержка пропускной способности 250 МБ/с (500 МБ/с одновременно)
+PCI: 2 штуки
+LAN: RTL8111D
+PS/2: два для мышки и клавы
+LPT: один разъем, ниже один COM-порт
+USB2,0: четыре порта 
+RJ45: он же LAN один разъем
+три мини-Джека, это 3,5 мм аудио разъема вход и выход и микрофон
+--------------------------------------------------------------------------
+
+Видео GIGABYTE GV-N96TGR-512I
+https://www.gigabyte.com/Graphics-Card/GV-N96TGR-512I
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation G94 [GeForce 9600 GT] [10de:0622] (rev a1)
+Graphics Processing    GeForce 9600 GT
+Core Clock             600 MHz
+Memory Clock           1800 MHz
+Memory Size            512 MB
+Memory Type            GDDR3
+Memory Bus             256 bit
+Card Bus               PCI-E 2.0
+Digital max resolution 2560 x 1600
+Multi-view             Yes
+DirectX                10
+OpenGL                 2.1
+Analog max resolution  2048 x 1536
+Shader Clock           1500 MHz
+Powered by NVIDIA GeForce 9600 GT 40% More Power Efficient GPU
+Supports PCI Express 2.0
+Microsoft DirectX 10 and OpenGL 2.1 support
+Integrated with industry's best 512 MB GDDR3 memory and 256-bit memory interface
+Supports NVIDIA PureVideo® HD technology
+Features Dual link DVI-I / D-sub / HDMI with HDCP protection
+NV94 (G94) 
+---------------------------------------------------------------------------------
+
+Блок питания Microlab
+
+RAM
+m378t2863ehs-cf7  1004
+1gb 1rx8 pc2-6400u-666-12-zz
+
+HDD
+seagate barracuda 7200 250 gb sata
+
+Картридер внутренний 3.5", Acorp CRIP200-B ver 5.0 
+
+https://rutube.ru/video/1a21e69a9d1ae01017a9c6639afc2016/
+https://rutube.ru/video/18bffa1cceba7bc0793e6a45f367962a/
+
+---------------------------------------------------------------------------------
+dvd writer model sh-s223   sh-s223c
+samsung  SpeedPlus
+
+DVD RW DL
+SATA2
+Тип размещения
+Объем буфера 2 Мб
+Поддержка DVD-RAM
+
+Максимальная скорость чтения CD  48x
+Максимальная скорость чтения DVD 16x
+Максимальная скорость записи CD-R 48x
+Максимальная скорость записи CD-RW 32x
+Максимальная скорость записи DVD+R 22x
+Максимальная скорость записи DVD-R 22x
+Максимальная скорость записи DVD+RW 8x
+Максимальная скорость записи DVD-RW 6x
+Максимальная скорость записи DVD+R DL 16x
+Максимальная скорость записи DVD-R DL 8x
+Максимальная скорость записи DVD-RAM 12x
+------------------------------------------------------------------------------------------------
+
+Wi-Fi USB Adapter Wireless N300 D-Link DWA-137     Realtek RTL8192EU
+https://www.dlink.ru/ru/products/2/2460.html
+https://github.com/clnhub/rtl8192eu-linux
+https://github.com/Mange/rtl8192eu-linux-driver
+
+----------------------------------------------------------------------------------------------------
+
+Монитор ViewSonic VA2248-LED     VS13818   SDC1247A4821     	RGB
+
+---------------------------------------------------------------------------------------------------
+
+cat /proc/cpuinfo
+lscpu
+uname -m
+htop
+
+cat /proc/meminfo
+free -h
+lsmem
+swapon -s
+
+uname -r
+cat /proc/cmdline
+
+lspci
+lspci -vvvn
+lsusb
+lsusb -vt
+sudo airmon-ng
+
+iw list
+
+cat /proc/asound/cards
+lsmod
+ls /sys/class/net
+
+lshw
+
+// Сенсоры
+sudo sensors-detect
+sensors
+sensors | grep temp3:
