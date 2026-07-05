@@ -1,0 +1,1267 @@
+                                                  УСТАНОВКА DEBIAN.MX С DEBOOTSTRAP
+                                                  
+-----------------------------------------------------------URL---------------------------------------------------------------
+https://www.debian.org/
+https://wiki.debian.org/
+https://debianforum.ru/
+https://debian.pkgs.org/
+https://manpages.debian.org/
+https://fonts-online.ru/
+
+https://mxlinux.org/
+https://forum.mxlinux.org/
+https://mxlinux.org/wiki/
+https://github.com/MX-Linux
+https://sourceforge.net/projects/mx-linux/
+https://www.youtube.com/channel/UCFWlej2CSKlXW5uE9opXukQ
+
+https://astra.ru/
+https://astralinux.ru/
+https://wiki.astralinux.ru
+https://dl.astralinux.community/
+https://dev.astra.ru/
+https://easyastra.ru/
+https://education-astra.ru
+https://dl.astralinux.ru/
+https://download.astralinux.ru/
+
+--------------------------------------------------------------MANUALS-----------------------------------------
+https://www.debian.org/releases/stable/amd64/install.ru.pdf
+https://www.debian.org/doc/manuals/debian-faq/debian-faq.ru.pdf
+https://www.debian.org/doc/manuals/refcard/refcard.ru.pdf
+https://www.debian.org/releases/stable/amd64/release-notes.ru.pdf
+https://www.debian.org/doc/manuals/developers-reference/developers-reference.ru.pdf
+https://www.debian.org/doc/manuals/debmake-doc/debmake-doc.ru.pdf
+https://www.debian.org/doc/manuals/maint-guide/maint-guide.ru.pdf
+https://www.debian.org/doc/manuals/packaging-tutorial/packaging-tutorial.ru.pdf
+https://www.debian.org/doc/manuals/project-history/project-history.ru.pdf
+
+https://mxlinux.org/manuals
+https://github.com/MX-Linux/mx-fluxbox
+https://github.com/MX-Linux/mx-fluxbox/tree/master/mx/etc/skel/.fluxbox
+https://github.com/MX-Linux/mx-fluxbox/tree/master/pi/etc/skel/.fluxbox
+https://github.com/MX-Linux/mx-docs/raw/master/mxum_ru.pdf
+https://github.com/MX-Linux/mx-docs/blob/master/debian/mx-docs-ru.install
+https://github.com/MX-Linux/mx-docs/blob/master/FAQ/tr/FAQ_ru.pdf
+https://mxlinux.org/category/wiki/help-files/
+/usr/share/mxflux/help/mxfl-docs_ru.pdf
+/usr/share/mx-docs/
+
+----------------------------------------------------------APT-----------------------------------------------------
+sudo apt update
+apt list --upgradeable
+sudo apt upgrade
+sudo apt full-upgrade
+
+apt search 
+apt list 
+apt show 
+apt-cache search 
+apt-cache depends ПАКЕТ.deb                 зависимости пакета
+apt-file search 
+
+sudo apt install 
+apt download 
+sudo apt remove 
+sudo apt purge 
+sudo apt install ./ПАКЕТ.deb                установить локальный .deb пакет
+sudo apt install -f                         исправить отсутствующи зависимости
+
+---------------------------------------------------СКАЧАТЬ DEBIAN LIVE--------------------------------------------
+
+wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso                3,5 gb
+wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso.packages
+wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS
+wget https://mirror.yandex.ru/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.5.0-amd64-lxde.iso.torrent
+
+// Без GUI
+https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-standard.iso                 1,9 gb
+https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-standard.iso.packages
+https://mirror.yandex.ru/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.5.0-amd64-standard.iso.torrent
+
+wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso
+wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso.packages
+wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS
+wget https://cdimage.debian.org/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.5.0-amd64-lxde.iso.torrent
+
+
+d0864f7704c2d3141d4a6c91f6d1f8e767f4b03351b0cef571b43daddd5849e1  debian-live-13.5.0-amd64-lxde.iso
+1194b02ab4ab370624497287ce9b82ebac06f9251867d12d0ef3b536d3de7332  debian-live-13.5.0-amd64-standard.iso
+
+sha256sum debian-live-13.5.0-amd64-lxde.iso
+
+---------------------------------------------------СКАЧАТЬ MX-25 LIVE--------------------------------------------
+
+wget https://mirror.yandex.ru/mirrors/MX-Linux/MX-ISOs/MX/Final/Fluxbox/MX-25.2_fluxbox_x64.iso
+wget https://mirror.yandex.ru/mirrors/MX-Linux/MX-ISOs/MX/Final/Fluxbox/MX-25.2_fluxbox_x64.iso.sha256
+
+wget https://sourceforge.net/projects/mx-linux/files/Final/Fluxbox/MX-25.2_fluxbox_x64.iso
+wget https://sourceforge.net/projects/mx-linux/files/Final/Fluxbox/MX-25.2_fluxbox_x64.iso.sha256
+https://l2.mxrepo.com/torrents/MX-25.2_fluxbox_x64.iso.torrent
+
+https://mxlinux.org/torrent-files/
+https://mxlinux.org/wiki/system/iso-download-mirrors
+
+sha256  ffc1acfae5f5900f99763fae62b96150ddfbc5aaca5ff7d290025018da919be4  MX-25.2_fluxbox_x64.iso
+
+sha256sum MX-25.2_fluxbox_x64.iso
+
+user demo: demo
+user root: root
+// Переключить раскладку справа Ctrl+Shift
+Ctrl+Alt+t :Exec xfce4-terminal
+// Тайлинг
+Ctrl+1  Справа
+Ctrl+2  Слева
+
+--------------------------------------------------SPARKYLINUX RESCUE----------------------------------------------------------
+
+https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.03-x86_64-rescue.iso
+https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.03-x86_64-rescue.iso.package-list.txt
+https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.03-x86_64-rescue.iso.allsums.txt
+https://sourceforge.net/projects/sparkylinux/files/torrents/sparkylinux-2026.03-x86_64-rescue.iso.torrent
+
+-----------------------------------------------------ЗАПИСЬ ФЛЕШКИ-----------------------------------------------
+
+// С помощью dd удалите таблицу разделов
+sudo dd if=/dev/zero of=/dev/sdd bs=1M count=1
+// Записать образ на флэшку
+sudo dd if=debian-live-13.5.0-amd64-lxde.iso of=/dev/sdd
+
+xorriso growisofs wodim
+xorriso -as cdrecord -v dev=/dev/sr0 -eject debian-live-13.5.0-amd64-lxde.iso
+growisofs -dvd-compat -Z /dev/sr0=debian-live-13.5.0-amd64-lxde.iso
+wodim -v dev=/dev/sr0 -eject -sao debian-live-13.5.0-amd64-lxde.iso
+
+------------------------------------------------ПОДГОТОВКА К УСТАНОВКЕ------------------------------------------------------------
+
+// Установить дату время
+timedatectl
+
+date
+sudo date -s 20:10
+sudo date -s "гггг-мм-дд чч:мм:сс"
+sudo date -s "2025-07-02 14:00:00"
+
+-----------------------------------------------------РАЗМЕТКА HDD-------------------------------------------------------------------
+
+sudo fdisk -l
+sudo cfdisk /dev/sda
+Загруз./Bootable     Сделать раздел загрузочным
+Удалить/Delete       Удалить раздел
+Resize
+Выход/Quit  
+Тип/Type             Тип раздела
+Справка/Help
+Запись/Write         Сохранить изменения
+Дамп/Dump
+Новый/New            Создать новый раздел
+
+Delete - New - Размер раздела 5G - Основной  primary
+Тип - 82 Linux swap
+Тип - 83 Linux
+
+1. 5G      82 Linux swap
+2. 45G     83 Linux /     Загруз./Bootable
+
+Запись - yes
+
+----------------------------------------------------ПОДГОТОВКА HDD----------------------------------------------
+
+// Форматирование разделов
+lsblk
+sudo fdisk -l
+// sda1 swap
+// sda2 /
+// Форматирования раздела подкачки
+sudo mkswap /dev/sda1
+// Форматирования раздела корень
+sudo mkfs.ext4 /dev/sda2
+y
+// Монтирование разделов
+sync
+sudo swapon /dev/sda1
+sudo mount /dev/sda2 /mnt
+
+-----------------------------------------------------------------------------------------------------------------
+// Создание и настройка SWAP-файла
+// Сначала создаём каталог swap в Корне
+sudo mkdir /swap
+// Создаём пока ещё обычный файл
+sudo fallocate -l 4G /swap/swapfile
+// Права на чтение и запись
+sudo chmod 600 /swap/swapfile
+// Форматируем (создаём) сам SWAP-файл
+sudo mkswap /swap/swapfile
+// Монтируем SWAP-файл
+sudo swapon /swap/swapfile
+
+-------------------------------------------------------USB-МОДЕМ----------------------------------------------
+
+Настройки - Сеть и интернет - Точка доступа и модем - USB-модем
+ip link show
+ip addr show
+
+sudo nano /etc/network/interfaces
+auto usb0
+iface usb0 inet dhcp
+
+sudo systemctl restart networking.service
+ping ya.ru
+
+-------------------------------------------------------DEBOOTSTRAP--------------------------------------------
+
+// Проверить статус зеркал debian
+https://www.debian.org/mirror/mirrors_full
+https://www.debian.org/mirror/list-full
+
+sudo apt update
+sudo apt install netselect-apt
+
+-a    архитектура                                       amd64
+-c    страна                                            russia belarus india
+-t    количество зеркал                                 4
+-n    Включите также несвободный раздел
+-o    Используйте OUTFILE вместо sources.list.
+-i    Используйте INFILE вместо загрузки списка зеркал во временный файл. Файл должен быть в том же формате, что и mirrors_full.
+
+sudo netselect-apt -c russia -t 4 -a amd64 -o netselect-apt.list.txt
+sudo netselect-apt -c russia -t 4 -a amd64 -n testing -o netselect-apt.list.txt
+
+---------------------------------------------------УСТАНОВКА DEBOOTSTRAP----------------------------------------------
+// Установить дату время
+timedatectl
+date
+sudo date -s 20:10
+
+sudo apt update
+sudo apt install debootstrap wget
+
+// Запуск debootstrap
+sudo debootstrap --arch amd64 trixie /mnt https://mirror.yandex.ru/debian           stable
+
+
+sudo debootstrap --arch amd64 bullseye /mnt https://mirror.yandex.ru/debian         oldoldstable  11.11   в течение года
+sudo debootstrap --arch amd64 bookworm /mnt https://mirror.yandex.ru/debian         oldstable     12.14
+sudo debootstrap --arch amd64 trixie /mnt https://mirror.yandex.ru/debian           stable        13.5
+sudo debootstrap --arch amd64 forky /mnt https://mirror.yandex.ru/debian            testing       14.0
+sudo debootstrap --arch amd64 sid /mnt https://mirror.yandex.ru/debian              unstable
+
+// Kali
+sudo debootstrap --arch amd64 kali-rolling /mnt https://http.kali.org/kali
+
+-------------------------------------------------МОНТИРОВАНИЕ УСТРОЙСТВ----------------------------------------------
+
+sudo mount --bind /dev /mnt/dev
+sudo mount --bind /proc /mnt/proc
+sudo mount --bind /sys /mnt/sys
+sudo mount --rbind /dev/pts /mnt/dev/pts
+
+---------------------------------------------------СОЗДАЁМ ФАЙЛ FSTAB------------------------------------------------
+
+sudo blkid /dev/sda2
+sudo blkid /dev/sda1
+
+sudo nano /mnt/etc/fstab
+# /dev/sda2
+UUID=7847d165-e71c-4299-a6d1-6381fb234499       /               ext4            rw,relatime     0 1
+
+# /dev/sda1
+UUID=dde79799-fcc6-47c2-ab2a-095ee397bb94       none            swap            defaults        0 0
+
+----------------------------------------------------------------------------------------------------------------------
+// Fstab SWAP-файла
+sudo blkid /swap/swapfile
+sudo nano /mnt/etc/fstab
+
+# /swap/swapfile
+UUID=dde79799-fcc6-47c2-ab2a-095ee397bb94       none            swap            defaults        0 0
+
+-------------------------------------------------------НАСТРОЙКА------------------------------------------
+
+// Настройка сети
+// Укажите ваши серверы имён и директивы поиска в /etc/resolv.conf
+
+sudo nano /mnt/etc/network/interfaces
+auto lo
+iface lo inet loopback
+
+sudo nano /mnt/etc/hostname
+debian
+
+sudo nano /mnt/etc/hosts
+127.0.0.1       localhost
+127.0.1.1       debian
+::1             localhost ip6-localhost ip6-loopback
+
+fe00::0         ip6-localnet
+ff00::0         ip6-mcastprefix
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+ff02::3         ip6-allhosts
+
+// Настройка часового пояса
+nano /mnt/etc/adjtime
+0.0 0 0.0
+0
+LOCAL
+
+-----------------------------------------------------НАСТРОЙКА APT РЕПЫ--------------------------------------
+
+main                                      Свободное ПО
+contrib                                   Полусвободное ПО
+non-free                                  Не свободное ПО
+non-free-firmware                         Не свободные прошивки
+
+security                                  Безопасность
+updates                                   Обновления
+backports                                 Патчи
+proposed-updates                          Предложенные обновления
+multimedia                                Мультимедиа кодеки
+
+bullseye  Булзай   Прямо в точку  oldoldstable  11.11   Старый Стабильный
+bookworm  Букворм  Книжный червь  oldstable     12.14   Самый Стабильный
+trixie    Трикси   Трикси         stable        13.5    Стабильный
+forky     Форки    Развилистый    testing       14.0    Тестовый
+sid       Сид      Сид            unstable      15.0    Не стабильный
+
+sudo nano /mnt/etc/apt/sources.list
+
+------------------------------------------sources.list-------------------------------------------------------
+
+deb https://mirror.yandex.ru/debian trixie main contrib non-free non-free-firmware
+deb https://mirror.yandex.ru/debian-security trixie-security main contrib non-free non-free-firmware
+deb https://mirror.yandex.ru/debian trixie-updates contrib main non-free non-free-firmware
+#deb https://mirror.yandex.ru/debian trixie-backports main contrib non-free non-free-firmware
+#deb https://mirror.yandex.ru/debian-multimedia trixie main non-free
+#deb https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/mx/repo/ trixie main non-free
+
+-----------------------------------------sources.list--------------------------------------------------------
+
+// Стабильная репа trixie----------------------------------------------------------------------------------
+#deb http://mirror.hyperdedic.ru/debian      Россия
+#deb http://ftp.psn.ru/debian                Россия
+#deb http://mirror.docker.ru/debian          Россия
+#deb http://ftp.ru.debian.org/debian         Россия
+#deb http://mirror.yandex.ru/debian          Россия
+
+#deb http://deb.debian.org/debian            Основной
+
+------------------------------------------------------------------------------------------------------------
+
+// Старая стабильная репа bookworm
+deb https://mirror.yandex.ru/debian bookworm main contrib non-free non-free-firmware
+deb https://mirror.yandex.ru/debian-security bookworm-security main contrib non-free non-free-firmware
+deb https://mirror.yandex.ru/debian bookworm-updates contrib main non-free non-free-firmware
+deb https://mirror.yandex.ru/debian bookworm-backports main contrib non-free non-free-firmware
+#deb http://mirror.yandex.ru/debian bookworm-proposed-updates main contrib non-free non-free-firmware
+deb https://mirror.yandex.ru/debian-multimedia bookworm main non-free
+deb https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/mx/repo/ bookworm main non-free
+
+
+// Тестовая репа forky
+deb http://deb.debian.org/debian forky main contrib non-free non-free-firmware
+deb http://security.debian.org/debian-security forky-security main contrib non-free non-free-firmware
+deb http://deb.debian.org/debian forky-updates contrib main non-free non-free-firmware
+deb http://deb.debian.org/debian forky-backports main contrib non-free non-free-firmware
+#deb http://deb.debian.org/debian forky-proposed-updates main contrib non-free non-free-firmware
+
+// Репа kali-rolling
+deb https://http.kali.org/kali kali-rolling main contrib non-free non-free-firmware
+
+---------------------------------------------------------ЧЕРУТИМСЯ---------------------------------------------
+
+sudo chroot /mnt
+
+--------------------------------------------------------ЛОКАЛИЗАЦИЯ--------------------------------------------
+
+// Установить часовой пояс
+dpkg-reconfigure tzdata
+Asia - Yakaterinburg
+Азия - Екатеринбург
+
+// Установить дату время
+timedatectl
+timedatectl set-time "06:23:00"
+date
+date -s 20:33
+
+apt update
+
+// Установка и настройка локализации
+apt install locales
+dpkg-reconfigure locales
+en_US.UTF-8 UTF-8
+ru_RU.UTF-8 UTF-8
+ru_RU.UTF-8                                         выбор локали по умолчанию
+
+// Консоль
+apt install console-setup
+Other  - Russian - Russian - Control+Shift - No temporary switch -           The default for the keyboard layout - No compose key
+Другая - Русская - Русская - Caps Lock -     нет временного переключателя -  Раскладка клавиатуры по умолчанию -   Нет составной клавиши
+dpkg-reconfigure console-setup
+UTF-8                                                               зададим кодировку консоли
+. Combinet        - Latin;     Slavic Cyrillic;      Greek          используемые наборы символов
+. Комбинированный - Латинский; Славянская кириллица; греческий
+Terminus                                                            используемый шрифт
+8x14                                                                размер
+
+dpkg-reconfigure keyboard-configuration
+Generik 105-key PC         Обычная 105-клавишная                    тип клавиатуры
+Другая
+Страна - Русская и Раскладка - Русская
+нет временного переключателя
+Раскладка клавиатуры по умолчанию
+Нет составной клавиши
+
+// Активация сглаживания шрифтов
+apt install fontconfig-config
+dpkg-reconfigure fontconfig-config
+Native (Autuhintig)       - Full-Medium -  Always - no 
+Родной (Автохинтирование) - Полное      -  Всегда - Нет
+
+-----------------------------------------------------УСТАНОВКА СОФТА ЧЕРУТ-------------------------------------
+
+// Ядро
+apt install linux-image-amd64 linux-headers-amd64
+
+// Прошивки
+apt install intel-microcode gpm build-essential
+
+// Wi-Fi
+apt install iw network-manager wget
+
+// Утилиты
+apt install grub-pc sudo bash-completion mc
+
+-------------------------------------------------------НОВЫЙ ПОЛЬЗОВАТЕЛЬ----------------------------------------
+
+// Добавим нового пользователя
+useradd -m -G sudo -s /bin/bash -U vyga
+groups vyga
+
+-m создавать домашний каталог пользователя в home
+-G Список дополнительных групп
+-s командная оболочка для пользователя
+-U Создайте группу с тем же именем что и у пользователя
+
+nano /etc/group
+groupadd vyga                                 создать новую группу
+usermod -aG доп_группы пользователь           добавить в группы
+lp dialout cdrom floppy sudo audio dip video plugdev users netdev lpadmin scanner sambashare vboxsf
+
+------------------------------------------------------------ПАРОЛЬ------------------------------------------------
+
+// Задать пароль
+passwd vyga
+
+// visudo
+EDITOR=nano visudo
+// показывать звёздочки во время ввода пароля sudo
+Defaults    env_reset,pwfeedback
+// права root для группы wheel
+%sudo ALL=(ALL:ALL) ALL
+
+Defaults        secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+------------------------------------------------------------PATH-------------------------------------------------
+nano /etc/profile
+
+PATH="/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:/usr/games"
+
+--------------------------------------------------------УСТАНОВКА GRUB-------------------------------------------
+
+nano /etc/default/grub
+GRUB_CMDLINE_LINUX_DEFAULT=""
+GRUB_BACKGROUND=0
+
+nano /etc/grub.d/05_debian_theme
+# Set the traditional Debian blue theme.
+echo "${1}set menu_color_normal=white/black"
+echo "${1}set menu_color_highlight=black/light-gray"
+
+grub-install /dev/sda
+update-grub
+
+// Заставка
+/usr/share/plymouth/themes/emerald/Emerald_plymouth.svg
+/usr/share/desktop-base/lines-theme/grub/grub-4x3.png
+/usr/share/desktop-base/emerald-theme/grub/grub-4x3.png
+
+----------------------------------------------------------ЗАВЕРШЕНИЕ----------------------------------------------
+
+exit
+
+
+cp ~.bashrc /mnt/home/vyga
+cp .bash_aliases /mnt/home/vyga
+cp debian.mx /mnt/home/vyga
+
+-------------------------------------------------------------------------------------------------------------------------
+
+sudo umount -R /mnt
+
+------------------------------------------------------ ЗАПИСАТЬ В ТЕТРАДЬ-------------------------------------------------------
+
+gpm -m /dev/input/mice -t exps2
+sudo mount /dev/sda3 /mnt
+nano debian.mx
+
+-------------------------------------------------------ДРАЙВЕР WI-FI USB--------------------------------------------------------
+
+// Wi-Fi USB Adapter Wireless N300 D-Link DWA-137 Realtek RTL8192EU
+
+timedatectl
+sudo timedatectl set-time "08:01:36"
+// Отключить utc
+sudo timedatectl set-local-rtc 1
+trace_clock=local
+
+sudo nano /etc/modprobe.d/blacklist-rtl8xxxu.conf
+blacklist rtl8xxxu
+
+cd /mnt/debian/rtl8192eu-linux
+make
+uname -r          6.12.94+deb13-amd64
+sudo modinfo ./8192eu.ko | grep vermagic:
+sudo mkdir -v /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo cp -v 8192eu.ko /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+
+// Обновим список зависимостей
+sudo depmod -a
+sudo modinfo 8192eu | grep vermagic:
+
+systemctl status NetworkManager.service
+systemctl enable NetworkManager.service                                 Включить NetworkManager
+
+cd ~
+sudo umount /mnt
+systemctl reboot
+
+---------------------------------------------------------------------------------------------------------------------------------
+// Установка драйвера wi-fi usb
+// Ручная  ----------------------------------------------------------------------------------------------
+mkdir -p /home/vyga/git/driver
+git clone https://github.com/clnhub/rtl8192eu-linux
+cd rtl8192eu-linux
+make
+uname -r
+lsmod | grep 8192
+modinfo ./8192eu.ko
+rmmod rtl8xxxu
+insmod ./8192eu.ko                                      -f  --force-vermagic
+lsmod | grep 8192
+
+// depmod -----------------------------------------------------------------------------------------------
+          /usr/lib/modprobe.d/
+sudo nano /etc/modprobe.d/blacklist-rtl8xxxu.conf
+blacklist rtl8xxxu
+
+sudo nano /etc/modprobe.d/blacklist.conf
+blacklist rtl8xxxu
+
+          /usr/lib/modules-load.d/
+sudo nano /etc/modules.load.d/8192eu.conf
+8192eu
+
+sudo nano /etc/modules.load.d/modules.conf
+8192eu
+
+cp 8192eu.ko /usr/lib/modules/6.3.9-arch1-1/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu/
+// Обновим список зависимостей
+depmod -a
+// загрузка модуля
+modprobe 8192eu
+modinfo 8192eu
+
+// dkms  ------------------------------------------------------------------------------------------------
+/usr/src/rtl8192eu-1.0/
+// Создадим в директории пакета конфиг dkms.conf
+sudo nano /usr/src/rtl8192eu-1.0/dkms.conf
+PACKAGE_NAME="rtl8192eu"
+PACKAGE_VERSION="1.0"
+BUILT_MODULE_NAME[0]="8192eu"
+DEST_MODULE_LOCATION[0]="/kernel/drivers/net/wireless/"
+AUTOINSTALL="yes"
+MAKE[0]="'make' -j$(nproc) all KVER=${kernelver}"
+CLEAN="make clean"
+
+PACKAGE_NAME="<название-драйвера>"
+PACKAGE_VERSION="<версия>"
+BUILT_MODULE_NAME[0]="<название-драйвера>"
+DEST_MODULE_LOCATION[0]="<путь-до-модуля-ядра>"
+AUTOINSTALL="yes"
+
+// Добавлем драйвер в DKMS
+dkms add .
+sudo dkms add -m rtl8192eu -v 1.0
+// собрать версию данного модуля
+sudo dkms build -m rtl8192eu -v 1.0
+// установить модуль
+sudo dkms install -m rtl8192eu -v 1.0
+// проверить статус
+dkms status | grep rtl8192eu
+
+// Пересборка всех модулей для текущего ядра
+dkms autoinstall
+// Удаление модулей
+sudo dkms remove -m rtl8192eu -v 1.0 --all
+sudo dkms remove rtl8192eu/1.0 --all
+
+--------------------------------------------------------------WI-FI------------------------------------------------------------
+
+sudo iw dev
+nmcli general status
+nmcli device wifi list
+nmcli device status
+nmcli connection show
+nmcli radio wifi
+nmcli radio wifi on
+nmcli radio wifi off
+
+nmcli device wifi connect точка password пароль name точка
+nmcli device wifi connect "точка с пробелом" password пароль name "точка с пробелом"
+sudo iw dev wlxa0a3f0d1e106 link
+
+------------------------------------------------------------XORG----------------------------------------------------
+
+// Подключить репозиторий MX
+sudo nano /etc/apt/sources.list
+deb https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/mx/repo/ trixie main non-free
+cd prg
+wget https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/mx/repo/pool/main/m/mx25-archive-keyring/mx25-archive-keyring_2025.03_all.deb
+sudo apt install ./mx25-archive-keyring_2025.03_all.deb
+sudo apt update
+sudo apt full-upgrade
+
+// Xorg
+sudo apt install xserver-xorg-core x11-xserver-utils
+sudo apt install x11-xkb-utils
+sudo apt install xserver-xorg-video-nouveau
+sudo apt install xinit
+
+// Ставим иксы
+sudo apt install xdm fluxbox xfce4-terminal mousepad network-manager-gnome
+cp -v /home/vyga/doc/debian/.fluxbox /home/vyga
+
+------------------------------------------------------------XDM------------------------------------------------------
+// Настройка xdm
+sudo nano /etc/X11/xdm/Xresources
+###config###
+
+xlogin.Login.useShape           false
+xlogin.Login.x:                 660
+xlogin.Login.y:                 400
+xlogin.Login.width:             600
+xlogin.Login.height:            300
+xlogin.Login.foreground:        white
+xlogin.Login.face:              terminus-18
+xlogin.Login.greeting:          Welcome to Debian Trixi
+xlogin.Login.greetFace:         terminus-24
+xlogin.Login.greetColor:        darkred
+xlogin.Login.echoPasswd:        true
+xlogin.Login.namePrompt:        Login:
+xlogin.Login.passwdPrompt:      Password:
+xlogin.Login.promptFace:        terminus-18
+xlogin.Login.promptColor:       white
+xlogin.Login.fail:              Login incorrect
+xlogin.Login.failFace:          terminus-18
+xlogin.Login.failColor:         red
+xlogin.Login.failTimeout:       5
+xlogin.Login.hiColor:           #4f6f55
+xlogin.Login.shdColor:          #4f6f55
+xlogin.Login.frameWidth:        1
+xlogin.Login.innerFrameWidth:   1
+xlogin.Login.sepWidth:          1
+xlogin*background:              black
+
+// Включить менеджер входа xdm
+systemctl status xdm.service
+sudo systemctl enable xdm.service
+sudo dpkg-reconfigure xdm
+
+-----------------------------------------------------------SLIM----------------------------------------------------------
+slim
+
+// Включить авто вход в систему
+nano /etc/slim.conf
+default_user        vyga
+auto_login          yes
+current_theme       default
+/usr/share/slim/themes
+// Включить менеджер входа Slim
+systemctl enable slim.service
+
+reboot
+
+------------------------------------------------------------LXDM------------------------------------------------------
+
+// Включить авто вход в систему
+nano /etc/lxdm/lxdm.conf
+autologin=vyga
+session=/usr/bin/startfluxbox
+gtk_theme=Minwaita-Vanilla-Dark
+#theme=Industrial
+bg=/home/vyga/.fluxbox/icon/background_black.png
+// Включить менеджер входа Lxdm
+systemctl enable lxdm.service
+
+// Графический конфигуратор
+lxdm-config
+// Темы
+/usr/share/lxdm/themes
+// Тема Arch-Dark
+wget https://www.dropbox.com/s/a8inrdfys3a71c1/lxdm-themes.tar.gz
+theme=Arch-Dark
+
+------------------------------------------------------------LIGHTDM------------------------------------------------------
+
+lightdm
+lightdm.service
+dm-tool --help
+/etc/lightdm/lightdm.conf
+[Seat:*]
+autologin-user=vyga
+autologin-session=session
+
+-----------------------------------------------------------FLUXBOX----------------------------------------------------
+// Подключить репу Multimedia //
+sudo nano /etc/apt/sources.list
+deb https://mirror.yandex.ru/debian-multimedia trixie main non-free
+
+cd prg
+wget https://mirror.yandex.ru/debian-multimedia/pool/main/d/deb-multimedia-keyring/deb-multimedia-keyring_2024.9.1_all.deb
+sudo apt install ./deb-multimedia-keyring_2024.9.1_all.deb
+sudo apt update
+sudo apt full-upgrade
+
+-----------------------------------------------------------WineHQ---------------------------------------------------
+// Ставим Wine
+https://www.winehq.org
+https://winehq.org.ru
+https://wiki.winehq.org/Debian
+// Включите 32-разрядную архитектуру
+sudo dpkg --add-architecture i386
+dpkg --print-foreign-architectures
+// Загрузите и добавьте ключ к репозиторию
+sudo mkdir -pm755 /etc/apt/keyrings
+wget -O - https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key -
+// Добавьте репозиторий
+sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/trixie/winehq-trixie.sources
+sudo apt update
+sudo apt install --install-recommends winehq-stable
+winecfg
+
+// https://gitlab.winehq.org/wine/wine/-/wikis/Debian-Ubuntu
+sudo mkdir -pm755 /etc/apt/keyrings
+wget -O - https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key -
+sudo dpkg --add-architecture i386
+sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/trixie/winehq-trixie.sources
+sudo apt update
+sudo apt install --install-recommends winehq-stable
+winecfg
+
+// MX
+winehq-staging wine-staging wine-staging-amd64 wine-staging-i386 wine-gecko2.47.4 wine-mono10.3.0
+sudo apt install 
+wine-staging - wine-staging-amd64 - wine-staging-i386 - wine-mono10.3.0      
+winehq-staging - wine-gecko2.47.4
+winecfg
+
+// Debian
+https://hackware.ru/?p=13977
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install wine   ?winbind?
+winecfg
+--------------------------------------------------------------СОФТ--------------------------------------------------------------
+
+// Утилиты консоли
+sudo apt install pkexec usbutils pciutils ncal htop zbar-tools man-db manpages manpages-ru   ?btop
+sudo apt install unrar p7zip scrot sdcv fdupes e2fsprogs dosfstools exfatprogs ntfs-3g testdisk debootstrap
+sudo apt install apt-file
+sudo apt-file update
+apt-file search ИМЯ-ФАЙЛА
+
+// Иксовый софт
+sudo apt install gnote evince foliate cherrytree galculator geany geany-plugin-spellcheck
+sudo apt install eog libavif-gdk-pixbuf
+sudo apt install thunar thunar-archive-plugin gtkhash gvfs gvfs-backends gvfs-fuse udisks2 libmtp9
+sudo apt install xarchiver gsimplecal lxappearance font-viewer xfce4-appfinder gnome-system-monitor
+sudo apt install doublecmd-gtk doublecmd-help-ru
+
+// Медиа
+sudo apt install lame ffmpeg mpv id3v2 mp3gain mediainfo mediainfo-gui recordmydesktop
+sudo apt install alsa-utils pulseaudio pulseaudio-utils volumeicon-alsa pavucontrol handbrake-gtk
+sudo apt install rhvoice rhvoice-russian
+
+// Inet
+sudo apt install firefox firefox-l10n-xpi-ru transmission-gtk thunderbird thunderbird-l10n-ru palemoon
+sudo apt install git curl links yt-dlp aria2 gnome-maps
+
+// Русификация Firefox
+Edit - Setting - Languages - Browser language - Preferred language - Русский
+
+wget https://sourceforge.net/projects/sparkylinux/files/repo/pool/main/t/tor-browser/tor-browser_14.5.4~repack0_amd64.deb
+sudo apt install ./tor-browser_14.5.4~repack0_amd64.deb
+
+// Office
+sudo apt install pass imagemagick mtpaint zathura zathura-djvu 
+sudo apt install libreoffice-writer libreoffice-calc libreoffice-l10n-ru libreoffice-help-ru libreoffice-gtk3
+
+// Тема Иконки
+git clone https://github.com/godlyranchdressing/Minwaita
+git clone https://github.com/numixproject/numix-icon-theme
+
+// Шрифты
+sudo apt install fonts-cantarell fonts-noto-color-emoji fonts-terminus fonts-font-awesome
+git clone https://github.com/adobe-fonts/source-code-pro
+
+--------------------------------------------------------------------------------------------------------
+
+// Монтирование thunar в media
+sudo mkdir /media
+sudo nano /etc/udev/rules.d/99-udisks2.rules
+# UDISKS_FILESYSTEM_SHARED
+# ==1: mount filesystem to a shared directory (/media/VolumeName)
+# ==0: mount filesystem to a private directory (/run/media/$USER/VolumeName)
+# See udisks(8)
+ENV{ID_FS_USAGE}=="filesystem|other|crypto", ENV{UDISKS_FILESYSTEM_SHARED}="1"
+
+
+// Установка sdcv stardict
+sudo mkdir -p /usr/share/stardict/dic
+sudo cp -r /mnt/archome/magus /usr/share/stardict/dic
+
+
+// Проверка орфографии в Geany
+sudo apt install hunspell-ru geany-plugin-spellcheck
+Правка - Настройки - Общее - Запуск - Включить поддержку модулей
+Инструменты - Менеджер модулей - Проверка орфографии 
+Правка - Настройки модулей
+// Только если будут ошибки
+~/.config/geany/geany.conf
+active_plugins=/usr/lib/x86_64-linux-gnu/geany/spellcheck.so
+
+
+// Установка yt-dlp Стабильная сборка
+yt-dlp --version    2025.04.30
+sudo rm -v /usr/bin/yt-dlp
+sudo wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O /usr/bin/yt-dlp
+sudo chmod a+rx /usr/bin/yt-dlp
+yt-dlp --version    2025.05.22
+
+// Ночная сборка
+https://github.com/yt-dlp/yt-dlp-nightly-builds/releases
+https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/download/2025.02.11.232920/yt-dlp
+
+// Мастер сборка
+https://github.com/yt-dlp/yt-dlp-master-builds/releases
+https://github.com/yt-dlp/yt-dlp-master-builds/releases/download/2025.02.19.004009/yt-dlp
+
+
+// Установка Video DownloadHelper
+wget https://github.com/aclap-dev/vdhcoapp/releases/latest/download/vdhcoapp-linux-x86_64.deb
+sudo apt install ./vdhcoapp-linux-x86_64.deb
+/root/.mozilla/native-messaging-hosts/net.downloadhelper.coapp.json
+/root/.var/app/org.mozilla.firefox/.mozilla/native-messaging-hosts/net.downloadhelper.coapp.json
+sudo cp -v /root/.mozilla/native-messaging-hosts /home/vyga/.mozilla
+sudo cp -v /root/.var /home/vyga
+// или так
+curl -sSLf https://github.com/aclap-dev/vdhcoapp/releases/latest/download/
+install.sh | bash
+// Куда скачивается default      /home/vyga/dwhelper/
+
+
+// mdur Утилита командной строки для анализа длительности медиафайлов (видео и аудио).
+https://habr.com/ru/articles/932968/
+https://github.com/BOMUND/mdur
+cd prg/Media_duration
+git pull
+git clone https://github.com/BOMUND/Media_duration
+sudo rm -v /usr/local/bin/mdur
+sudo cp -v /home/vyga/prg/Media_duration/mdur /usr/local/bin
+
+
+// Установка драйверов видеокарты Nvidia
+sudo apt install ddm-mx
+sudo ddm-mx -h
+sudo ddm-mx -i nvidia
+nvidia-settings          набор инструментов для настройки параметров nvidia
+nvidia-smi               утилита командной строки для управления и мониторинга
+nvidia-smi --query-gpu=memory.used,memory.free --format=csv
+
+// Драйвера для видеокарты
+https://wiki.debian.org/GraphicsCard
+lspci -k | grep -A 2 'VGA'
+свободные драйвера
+xserver-xorg-video-ati
+xserver-xorg-video-amdgpu
+xserver-xorg-video-intel
+xserver-xorg-video-nouveau
+
+
+несвободные драйвера
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-nvidia-graphics
+xserver-xorg-video-nvidia
+
+modesetting
+https://wiki.debian.org/KernelModesetting
+https://wiki.archlinux.org/title/Kernel_mode_setting_(Русский)
+
+libgl1-mesa-dri
+libglx-mesa0
+
+-------------------------------------------------------------------------------------------------------------------
+// Репозиторий MAX
+curl -fsSL https://download.max.ru/linux/deb/public.asc | sudo gpg --dearmor -o /etc/apt/keyrings/max.gpg >/dev/null
+curl -fsSL https://download.max.ru/linux/deb/public.asc | sudo gpg --dearmor -o /etc/apt/keyrings/max.gpg
+echo "deb [signed-by=/etc/apt/keyrings/max.gpg] https://download.max.ru/linux/deb stable main" | sudo tee /etc/apt/sources.list.d/max.list
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/max.gpg] https://download.max.ru/linux/deb stable main" | sudo tee /etc/apt/sources.list.d/max.list
+sudo apt update
+sudo apt install max
+apt policy max
+
+--------------------------------------------КАТАЛОГИ И ФАЙЛЫ НАСТРОЕК------------------------------------
+
+// Каталоги
+doc cfg inf man
+down
+foto
+hack
+torrent
+prg
+
+// Сменить владельца каталога файла
+sudo chown -R vyga:vyga /home/vyga/.fluxbox
+sudo chown -R vyga:vyga /home/vyga/.config
+
+// Копирование файлов настройки и каталогов
+/home/vyga/.fluxbox
+/home/vyga/.thunderbird/
+/home/vyga/.local/share/gnote
+/home/vyga/.config/Thunar/uca.xml
+/home/vyga/.config/geany/colorschemes/blk-pgb.conf
+/home/vyga/.config/geany/geany.conf
+/home/vyga/.config/geany/keybindings.conf
+/home/vyga/.config/geany/ui_toolbar.xml
+/home/vyga/.config/mpv/input.conf
+~/.config/pulse/
+/usr/share/pulseaudio/
+/usr/share/stardict/dic/magus
+/usr/share/themes/Minwaita-Vanilla-Dark/gtk-3.0/gtk.css
+
+/home/vyga/.wine/drive_c/Program Files/doublecmd/settings/doublecmd.xml
+/home/vyga/.config/doublecmd/doublecmd.xml
+/home/vyga/.wine/drive_c/Program Files/Balabolka/balabolka.pcfg
+
+
+------------------------------------------------------РАЗНОЕ-----------------------------------------------
+// Установка Firefox
+wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg -O- | sudo tee /etc/apt/keyrings/packages.mozilla.org.asc
+echo "deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main" | sudo tee -a /etc/apt/sources.list.d/mozilla.list
+
+echo '
+Package: *
+Pin: origin packages.mozilla.org
+Pin-Priority: 1000
+' | sudo tee /etc/apt/preferences.d/mozilla
+
+sudo apt update
+sudo apt install firefox firefox-l10n-ru
+
+
+# Установка Double Commander #
+sudo nano /etc/apt/sources.list
+deb http://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/ /
+curl -fsSL https://download.opensuse.org/repositories/home:Alexx2000/Debian_12/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_Alexx2000.gpg > /dev/null
+sudo apt update
+sudo apt install doublecmd-gtk doublecmd-plugins libunrar doublecmd-help-ru
+
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/all/doublecmd-common_1.1.26-0+svn764~testing_all.deb
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/amd64/doublecmd-plugins_1.1.26-0+svn764~testing_amd64.deb
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/amd64/libunrar_7.0.9-0_amd64.deb
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/amd64/doublecmd-gtk_1.1.26-0+svn764~testing_amd64.deb
+sudo apt install ./doublecmd-common_1.1.26-0+svn764~testing_all.deb
+
+// Установка Календарь
+https://www.rainlendar.net/
+wget https://www.rainlendar.net/download/2.21.3/rainlendar2-lite_2.21.3.b180-1_amd64.deb
+sudo apt install ./rainlendar2-lite_2.21.3.b180-1_amd64.deb
+wget https://www.rainlendar.net/download/2.21.3/Rainlendar-Lite-2.21.3-amd64.tar.bz2
+
+# Репозиторий с руссифицированными man-страницами #
+deb https://manpages.stupin.su/repo/ bookworm main
+
+# Google #
+deb http://dl.google.com/linux/chrome/deb/ stable main
+deb http://dl.google.com/linux/earth/deb/ stable main
+wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+
+# MediaInfo #
+wget https://mediaarea.net/repo/deb/repo-mediaarea_1.0-24_all.deb
+sudo dpkg -i repo-mediaarea_1.0-24_all.deb
+
+
+# freeLib #
+sudo nano /etc/apt/sources.list
+deb https://notesalexp.org/freelib/bookworm/ bookworm main
+wget -O - https://notesalexp.org/debian/alexp_key.asc | sudo apt-key add -
+sudo apt update
+sudo apt install freelib
+
+
+// FidoNet
+https://sourceforge.net/projects/fidoip/
+
+
+// browser.yandex
+https://browser.yandex.ru/
+
+// Звонилка Signal
+https://github.com/signalapp/Signal-Android
+https://signal.org/download/linux/
+# 1. Install our official public software signing key:
+wget -O- https://updates.signal.org/desktop/apt/keys.asc | gpg --dearmor > signal-desktop-keyring.gpg;
+cat signal-desktop-keyring.gpg | sudo tee /usr/share/keyrings/signal-desktop-keyring.gpg > /dev/null
+
+# 2. Add our repository to your list of repositories:
+wget -O signal-desktop.sources https://updates.signal.org/static/desktop/apt/signal-desktop.sources;
+cat signal-desktop.sources | sudo tee /etc/apt/sources.list.d/signal-desktop.sources > /dev/null
+
+# 3. Update your package database and install Signal:
+sudo apt update && sudo apt install signal-desktop
+
+-------------------------------------------------------------------ИГРЫ---------------------------------------------------------
+// Шахматы
+sudo apt install gnome-chess gnuchess
+
+// Шашки
+sudo apt install kcheckers
+
+// ГО
+sudo apt install gnugo kigo
+
+// Разное
+supertux       Аркада Пингвин Tux
+assaultcube    Counter Strike
+quadrapassel   Тетрис
+scorched3d     Артиллерийская стратегия
+gnome-taquin   Пятнашки
+------------------------------------------------------GTK-QT--------------------------------------------------------
+
+ // Темы GTK
+Minwaita-Vanilla-Dark
+Numix
+Шрифты system-ui, sans, cantarell, liberation mono, source-code-pro, terminus
+git clone https://github.com/adobe-fonts/source-code-pro
+gtk2 gtk3 gtk4
+// Тёмная тема для Gtk4
+GTK_THEME=Minwaita-Vanilla-Dark:dark transmission-gtk
+
+sudo apt install numix-icon-theme      git clone https://github.com/numixproject/numix-icon-theme
+sudo apt install papirus-icon-theme    git clone https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
+
+// Темы QT
+sudo apt install adwaita-qt
+breeze-icon-theme
+
+-----------------------------------------------------gtk-2.0---------------------------------------------
+nano /usr/share/gtk-2.0/gtkrc
+gtk-icon-theme-name = "Numix"
+gtk-theme-name = "Minwaita-Vanilla-Dark"
+gtk-font-name = "Sans 10"
+
+GTK2_RC_FILES=/usr/share/themes/Raleigh/gtk-2.0/gtkrc
+
+/home/vyga/.gtkrc-2.0
+include "/home/vyga/.gtkrc-2.0.mine"
+gtk-theme-name="Minwaita-Vanilla-Dark"
+gtk-icon-theme-name="Numix"
+gtk-font-name="Sans 10"
+gtk-cursor-theme-name="Adwaita"
+gtk-cursor-theme-size=0
+gtk-toolbar-style=GTK_TOOLBAR_BOTH
+gtk-toolbar-icon-size=GTK_ICON_SIZE_LARGE_TOOLBAR
+gtk-button-images=1
+gtk-menu-images=1
+gtk-enable-event-sounds=1
+gtk-enable-input-feedback-sounds=1
+gtk-xft-antialias=1
+gtk-xft-hinting=1
+gtk-xft-hintstyle="hintfull"
+
+/home/vyga/.config/gtk-2.0/gtkfilechooser.ini
+[Filechooser Settings]
+LocationMode=path-bar
+ShowHidden=false
+ShowSizeColumn=true
+GeometryX=570
+GeometryY=247
+GeometryWidth=780
+GeometryHeight=585
+SortColumn=name
+SortOrder=ascending
+StartupMode=recent
+
+----------------------------------------------------gtk-3.0--------------------------------------------------
+nano /usr/share/gtk-3.0/
+/home/vyga/.config/gtk-3.0/settings.ini
+[Settings]
+gtk-theme-name=Minwaita-Vanilla-Dark
+gtk-icon-theme-name=Numix
+gtk-font-name=Sans 10
+gtk-cursor-theme-name=Adwaita
+gtk-cursor-theme-size=0
+gtk-toolbar-style=GTK_TOOLBAR_BOTH
+gtk-toolbar-icon-size=GTK_ICON_SIZE_LARGE_TOOLBAR
+gtk-button-images=1
+gtk-menu-images=1
+gtk-enable-event-sounds=1
+gtk-enable-input-feedback-sounds=1
+gtk-xft-antialias=1
+gtk-xft-hinting=1
+gtk-xft-hintstyle=hintfull
+
+// Настройка темы gtk
+sudo nano /usr/share/themes/Minwaita-Vanilla-Dark/gtk-3.0/gtk.css
+scale highlight, progressbar progress {
+  min-height: 3px;
+  border-radius: 3px;
+  background-color: #215d9c; светлосиний (выделение)  поменять на зелёный 7bfc03
+
+menu menuitem:hover,
+.menu menuitem:hover,
+.context-menu menuitem:hover, .gtk-combobox-popup-menu menuitem:hover {
+  color: #ffffff;
+  background-color: #215d9c;      поменять на коричневый 804030
+  
+treeview.view.progressbar {
+  border: 1px solid #0f2b48;
+  border-radius: 4px;
+  background-color: #215d9c;
+  background-image: linear-gradient(to bottom, #52fc03, #52fc03);                   184472  светлосиний (выделение) - 52fc03  зеленый
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.15), 0 1px rgba(0, 0, 0, 0.1);
+}
+
+-----------------------------------------------------gtk-4.0--------------------------------------------------
+nano /usr/share/gtk-4.0/
+/home/vyga/.config/gtk-4.0/settings.ini
+[Settings]
+gtk-icon-theme-name = Numix
+gtk-theme-name = Minwaita-Vanilla-Dark
+gtk-font-name = Sans 10
+gtk-hint-font-metrics=1
+
+-----------------------------------------------------8192eu.txt-----------------------------------------------------------
+
+sudo apt install firmware-realtek
+wget https://mirror.yandex.ru/debian/pool/non-free-firmware/f/firmware-nonfree/firmware-realtek_20230210-5_all.deb
+sudo apt install ./firmware-realtek_20230210-5_all.deb
+
+0. cd prg/rtl8192eu-linux
+git pull
+
+// Wi-Fi USB Adapter Wireless N300 D-Link DWA-137 Realtek RTL8192EU
+1. cd prg
+git clone https://github.com/clnhub/rtl8192eu-linux
+Режим монитора можно включить, установив CONFIG_WIFI_MONITOR = y  /rtl8192eu-linux/Makefile
+mousepad prg/rtl8192eu-linux/Makefile     CONFIG_WIFI_MONITOR =
+
+2. sudo modprobe -r 8192eu
+reboot
+
+3. uname -r
+cd prg/rtl8192eu-linux
+make
+sudo modinfo ./8192eu.ko | grep vermagic:
+sudo mkdir -v /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo cp -v 8192eu.ko /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo depmod -a
+sudo modinfo 8192eu | grep vermagic:
+reboot
+
+// ------------------------------------------Запасной драйвер------------------------------------------------
+1. cd prg
+git clone https://github.com/Mange/rtl8192eu-linux-driver
+
+2. sudo modprobe -r 8192eu
+reboot
+
+3. uname -r
+cd prg/rtl8192eu-linux-driver
+make
+sudo modinfo ./8192eu.ko | grep vermagic:
+sudo mkdir -v /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo cp -v 8192eu.ko /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo depmod -a
+sudo modinfo 8192eu | grep vermagic:
+reboot
+
+------------------------------------------------ДРУГИЕ РЕПОЗИТОРИИ----------------------------------------------
+
+http://iso.mxrepo.com/Downloads/Final/MX-23.5/
+https://mxrepo.com/
+https://mxrepo.com/MX23packages.html
+https://mxrepo.com/mx/repo/pool/main/
+
+antiX
+https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/antix/bookworm/pool/main/
+
+kali
+https://kali.download/kali/pool/main/s/sakura/sakura_3.8.8-1_amd64.deb
+
+Astra
+https://mirror.yandex.ru/astra/stable/2.12_x86-64/repository/pool/main/
+
+Deepin
+https://mirror.yandex.ru/mirrors/deepin/packages/pool/main/
+
+SparkyLinux
+https://repo.sparkylinux.org/
+https://sourceforge.net/projects/sparkylinux/files/repo/pool/main/
+https://sourceforge.net/projects/sparkylinux/files/repo/pool/main/t/tor-browser/tor-browser_14.5.4~repack0_amd64.deb/download
+http://sf1.repo.sparkylinux.org
+
+LinuxMint
+http://packages.linuxmint.com
+http://packages.linuxmint.com/list.php?release=faye
+http://packages.linuxmint.com/list.php?release=Debian
+https://mirror.hyperdedic.ru/linuxmint-packages/pool/
+https://mirror.yandex.ru/linuxmint-packages/pool/
+http://packages.linuxmint.com/pool/
+http://packages.linuxmint.com/pool/main/l/linuxmint-keyring/linuxmint-keyring_2022.06.21_all.deb
+deb http://mirroronet.pl/pub/mirrors/linuxmint/packages faye main upstream import backport 
+deb http://packages.linuxmint.com elsie main upstream import backport #id:linuxmint_main
+http://debian.linuxmint.com
+
+Parrot
+https://deb.parrot.sh/parrot/pool/main/
+https://mirror.yandex.ru/mirrors/parrot/pool/main
+
+https://download.opensuse.org/repositories
+
+https://launchpad.net/
+https://wiki.debian.org/ru/UnofficialRepositories
+http://ftp.ports.debian.org/debian-ports/
+https://www.google.com/linuxrepositories/
+
+
+// Чрут
+lsblk
+// sda2 /
+// Монтирование /
+sudo mount /dev/sda2 /mnt
+// Монтирование устройств
+sudo mount --bind /dev /mnt/dev
+sudo mount --bind /proc /mnt/proc
+sudo mount --bind /sys /mnt/sys
+sudo mount --rbind /dev/pts /mnt/dev/pts
+// Черутимся
+sudo chroot /mnt
+systemctl disable xdm.service
+exit
+sudo umount -R /mnt
+
