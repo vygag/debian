@@ -3,7 +3,9 @@
 # fluxbox startup-script:
 #
 # Индикатор network manager
-nm-applet &
+#nm-applet &
+# Индикатор ConnMan
+connman-gtk &
 # Не отключать монитор
 xset s off
 xset -dpms
@@ -19,7 +21,8 @@ volumeicon &
 # Яркость экрана xrandr монитор ViewSonic
 #xrandr --output VGA1 --brightness 0.4
 # Polkit-gnome add root access
-/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &
+#/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1 &
+lxpolkit &
 # Установка обоев
 #feh --no-fehbg --bg-scale /home/vyga/.fluxbox/icon/les_tuman_derevia.jpg
 

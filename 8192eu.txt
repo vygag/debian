@@ -1,23 +1,27 @@
+// Стандартный общий драйвер debian realtek
 sudo apt install firmware-realtek
-wget https://mirror.yandex.ru/debian/pool/non-free-firmware/f/firmware-nonfree/firmware-realtek_20230210-5_all.deb
-sudo apt install ./firmware-realtek_20230210-5_all.deb
+sudo apt download firmware-realtek
+wget https://mirror.yandex.ru/debian/pool/non-free-firmware/f/firmware-nonfree/firmware-realtek_20250410-2_all.deb
+sudo apt install ./firmware-realtek_20250410-2_all.deb
+
+// Отключить rtl8xxxu
+sudo nano /etc/modprobe.d/blacklist-rtl8xxxu.conf
+blacklist rtl8xxxu
+// Включить firmware-realtek
+sudo rm -v /etc/modprobe.d/blacklist-rtl8xxxu.conf
 
 
 
-6.12.94+deb13-amd64
+6.12.101+deb13-amd64
 
 
 
-
-
-0. cd prg/rtl8192eu-linux
-git pull
 
 // Wi-Fi USB Adapter Wireless N300 D-Link DWA-137 Realtek RTL8192EU
 1. cd prg
 git clone https://github.com/clnhub/rtl8192eu-linux
 Режим монитора можно включить, установив CONFIG_WIFI_MONITOR = y  /rtl8192eu-linux/Makefile
-mousepad prg/rtl8192eu-linux/Makefile     CONFIG_WIFI_MONITOR =
+l3afpad ~/prg/rtl8192eu-linux/Makefile     CONFIG_WIFI_MONITOR =
 
 2. sudo modprobe -r 8192eu
 reboot
@@ -26,8 +30,8 @@ reboot
 cd prg/rtl8192eu-linux
 make
 sudo modinfo ./8192eu.ko | grep vermagic:
-sudo mkdir -v /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
-sudo cp -v 8192eu.ko /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo mkdir -v /usr/lib/modules/6.12.101+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo cp -v 8192eu.ko /usr/lib/modules/6.12.101+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
 sudo depmod -a
 sudo modinfo 8192eu | grep vermagic:
 reboot
@@ -43,8 +47,8 @@ reboot
 cd prg/rtl8192eu-linux-driver
 make
 sudo modinfo ./8192eu.ko | grep vermagic:
-sudo mkdir -v /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
-sudo cp -v 8192eu.ko /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo mkdir -v /usr/lib/modules/6.12.101+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo cp -v 8192eu.ko /usr/lib/modules/6.12.101+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
 sudo depmod -a
 sudo modinfo 8192eu | grep vermagic:
 reboot

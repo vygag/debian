@@ -1,25 +1,16 @@
-[app] (name=-c) (class=-c)
-[Position] (UPPERLEFT) {23% 50%}
+[app] (name=fbrun)
+[Position] (Center) {0 0}
 [end]
 
 [app] (name=lxappearance)
 [Position] (Center) {0 0}
 [end]
 
-[app] (name=gnome-disks)
-[Position] (UPPERLEFT) {43% 41%}
-[end]
-
-[app] (name=onboard) (class=Onboard)
-[Dimensions] {37% 25%}
-[Position] (BottomRight) {0 0}
-[end]
-
 [app] (name=feh)
 [Position]	(UPPERLEFT)	{25% 56%}
 [end]
 
-[app] (name=mediainfo-gui) (class=Mediainfo-gui)
+[app] (name=mediainfo-gui)
 [Position] (Center) {0 0}
 [end]
 
@@ -28,7 +19,7 @@
 [Position] (Center) {0 0}
 [end]
 
-[app] (name=pavucontrol) (class=Pavucontrol)
+[app] (name=pavucontrol)
 [Position] (TopRight) {0 0}
 [end]
 
@@ -36,14 +27,14 @@
 [Position] (UPPERLEFT) {1240 5}
 [end]
 
-[app] (name=xfce4-terminal)
+[app] (name=lxterminal)
 [Dimensions] {63% 100%}
 [Position] (TopLeft) {0 0}
 [end]
 
-[app] (name=lxterminal)
-[Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
+[app] (name=xterm)
+[Dimensions] {37% 100%}
+[Position] (TopRight) {0 0}
 [end]
 
 [app] (name=geany)
@@ -56,27 +47,8 @@
 [Position] (TopRight) {0 0}
 [end]
 
-[app] (name=xterm)
-[Dimensions] {37% 100%}
-[Position] (TopRight) {0 0}
-[end]
-
-[app] (name=thunar)
+[app] (name=pcmanfm)
 [Position] (TopLeft) {0 0}
-[end]
-
-[transient] (name=thunar) (title=Переименование нескольких файлов)
-[Dimensions] {1000 600}
-[Position] (UPPERLEFT) {185 200}
-
-[app] (title=Переименовать *) (class=Thunar)
-[Dimensions] {1000 600}
-[Position] (UPPERLEFT) {185 200}
-[end]
-
-[app] (title=Действия над файлами) (class=Thunar)
-[Dimensions] {1000 600}
-[Position] (UPPERLEFT) {185 200}
 [end]
 
 [app] (name=transmission-gtk)
@@ -84,10 +56,9 @@
 [Position] (UPPERLEFT) {63% 0%}
 [end]
 
-
 [app] (name=Navigator) (class=Pale moon) (role=browser)
-  [Dimensions]	{63% 100%}
-  [Position]	(UPPERLEFT)	{0% 0%}
+[Dimensions] {63% 100%}
+[Position] (UPPERLEFT) {0% 0%}
 [end]
 
 [app] (name=Navigator) (class=firefox) (role=browser)
@@ -96,20 +67,6 @@
 
 [app] (name=Places) (class=firefox) (role=Organizer)
 [Position] (Center) {0 0}
-
-[app] (name=netsurf-gtk) (class=Netsurf-gtk)
-[Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
-[end]
-
-[app] (name=chromium) (class=Chromium) (role=browser)
-[Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
-[end]
-
-[transient] (name=xdg-desktop-portal-gtk) (class=Xdg-desktop-portal-gtk) (role=GtkFileChooserDialog)
-[Position] (UPPERLEFT)	{12% 35%}
-[end]
 
 [app] (name=Navigator) (class=Tor Browser) (role=browser)
 [Dimensions] {63% 100%}
@@ -126,18 +83,8 @@
 [Position] (TopRight) {0 0}
 [end]
 
-[app] (name=max) (class=MAX) (role=browser-window)
-[Dimensions] {37% 100%}
-[Position] (TopRight) {0 0}
-[end]
-
-[app] (name=org.gnome.Maps) (class=org.gnome.Maps)
+[app] (name=org.gnome.Maps)
 [Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
-[end]
-
-[app] (name=eog) (class=Eog)
-[Dimensions]	{63% 100%}
 [Position] (TopLeft) {0 0}
 [end]
 
@@ -156,37 +103,17 @@
 [Position] (UPPERLEFT) {13% 42%}
 [end]
 
-[app] (name=gimp)
-[Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
-[end]
-
-[app] (name=abiword)
-[Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
-[end]
-
-[app] (name=gnumeric)
-[Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
-[end]
-
 [app] (name=libreoffice)
 [Dimensions] {63% 100%}
 [Position] (TopLeft) {0 0}
 [end]
 
-[app] (name=evince)
+[app] (name=org.gnome.Evince)
 [Dimensions]  {63% 100%}
 [Position] (TopLeft) {0 0}
 [end]
 
-[app] (name=FBReader) (class=FBReader)
-[Dimensions]  {63% 100%}
-[Position] (TopLeft) {0 0}
-[end]
-
-[app] (name=com.github.johnfactotum.Foliate) (class=Com.github.johnfactotum.Foliate)
+[app] (name=com.github.johnfactotum.Foliate)
 [Dimensions] {63% 100%}
 [Position] (UPPERLEFT) {0% 0%}
 [end]
@@ -201,17 +128,12 @@
 [Position] (TopLeft) {0 0}
 [end]
 
-[app] (name=ristretto) (class=Ristretto)
-[Dimensions] {63% 100%}
-[Position] (UPPERLEFT){0% 0%}
-[end]
-
-[app] (name=org.pwmt.zathura) (class=Zathura)
+[app] (name=org.pwmt.zathura)
 [Dimensions]  {63% 100%}
 [Position] (TopLeft) {0 0}
 [end]
 
-[app] (name=ffplay) (class=ffplay)
+[app] (name=ffplay)
 [Position] (TopLeft) {0 0}
 [end]
 
@@ -225,23 +147,13 @@
 [Position] (UPPERLEFT) {190 400}
 [end]
 
-[app] (name=xdg-desktop-portal-gtk) (class=Xdg-desktop-portal-gtk) (role=GtkFileChooserDialog)
-[Dimensions] {47% 62%}
-[Position] (UPPERLEFT) {16% 36%}
-[end]
-
-[app] (name=fr.handbrake.ghb) (class=Fr.handbrake.ghb)
+[app] (name=fr.handbrake.ghb) 
 [Dimensions] {63% 100%}
 [Position] (TopLeft) {0 0}
 [end]
 
 [app] (name=galculator)
 [Position]	(UPPERLEFT)	{1220 20}
-[end]
-
-[app] (name=homebank)
-[Dimensions] {63% 100%}
-[Position] (TopLeft) {0 0}
 [end]
 
 [app] (name=gnome-chess)
@@ -326,10 +238,16 @@
 [end]
 
 [app] (name=org.gnome.Meld) (class=Meld)
-[Dimensions] {1210 650}
+[Dimensions] {63% 100%}
 [Position] (TopLeft) {0 0}
 [end]
 
 [app] (name=gcr-prompter) (class=Gcr-prompter)
 [Position] (Center) {0 0}
 [end]
+
+[app] (name=bulky.py) (class=Bulky.py)
+[Dimensions] {50% 64%}
+[Position] (UPPERLEFT) {8% 20%}
+[end]
+

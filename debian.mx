@@ -69,26 +69,26 @@ sudo apt install -f                         исправить отсутств�
 
 ---------------------------------------------------СКАЧАТЬ DEBIAN LIVE--------------------------------------------
 
-wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso                3,5 gb
-wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso.packages
+wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-lxde.iso                3,5 gb
+wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-lxde.iso.packages
 wget https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS
-wget https://mirror.yandex.ru/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.5.0-amd64-lxde.iso.torrent
+wget https://mirror.yandex.ru/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.6.0-amd64-lxde.iso.torrent
 
 // Без GUI
-https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-standard.iso                 1,9 gb
-https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-standard.iso.packages
-https://mirror.yandex.ru/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.5.0-amd64-standard.iso.torrent
+https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-standard.iso                 1,9 gb
+https://mirror.yandex.ru/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-standard.iso.packages
+https://mirror.yandex.ru/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.6.0-amd64-standard.iso.torrent
 
-wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso
-wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.5.0-amd64-lxde.iso.packages
+wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-lxde.iso
+wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-13.6.0-amd64-lxde.iso.packages
 wget https://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA256SUMS
-wget https://cdimage.debian.org/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.5.0-amd64-lxde.iso.torrent
+wget https://cdimage.debian.org/debian-cd/current-live/amd64/bt-hybrid/debian-live-13.6.0-amd64-lxde.iso.torrent
 
 
-d0864f7704c2d3141d4a6c91f6d1f8e767f4b03351b0cef571b43daddd5849e1  debian-live-13.5.0-amd64-lxde.iso
-1194b02ab4ab370624497287ce9b82ebac06f9251867d12d0ef3b536d3de7332  debian-live-13.5.0-amd64-standard.iso
+d0864f7704c2d3141d4a6c91f6d1f8e767f4b03351b0cef571b43daddd5849e1  debian-live-13.6.0-amd64-lxde.iso
+1194b02ab4ab370624497287ce9b82ebac06f9251867d12d0ef3b536d3de7332  debian-live-13.6.0-amd64-standard.iso
 
-sha256sum debian-live-13.5.0-amd64-lxde.iso
+sha256sum debian-live-13.6.0-amd64-lxde.iso
 
 ---------------------------------------------------СКАЧАТЬ MX-25 LIVE--------------------------------------------
 
@@ -116,10 +116,10 @@ Ctrl+2  Слева
 
 --------------------------------------------------SPARKYLINUX RESCUE----------------------------------------------------------
 
-https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.03-x86_64-rescue.iso
-https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.03-x86_64-rescue.iso.package-list.txt
-https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.03-x86_64-rescue.iso.allsums.txt
-https://sourceforge.net/projects/sparkylinux/files/torrents/sparkylinux-2026.03-x86_64-rescue.iso.torrent
+https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.06-x86_64-rescue.iso
+https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.06-x86_64-rescue.iso.package-list.txt
+https://sourceforge.net/projects/sparkylinux/files/rescue/sparkylinux-2026.06-x86_64-rescue.iso.allsums.txt
+https://sourceforge.net/projects/sparkylinux/files/torrents/sparkylinux-2026.06-x86_64-rescue.iso.torrent
 
 -----------------------------------------------------ЗАПИСЬ ФЛЕШКИ-----------------------------------------------
 
@@ -179,7 +179,6 @@ sudo mkswap /dev/sda1
 sudo mkfs.ext4 /dev/sda2
 y
 // Монтирование разделов
-sync
 sudo swapon /dev/sda1
 sudo mount /dev/sda2 /mnt
 
@@ -263,11 +262,11 @@ sudo blkid /dev/sda2
 sudo blkid /dev/sda1
 
 sudo nano /mnt/etc/fstab
-# /dev/sda2
-UUID=7847d165-e71c-4299-a6d1-6381fb234499       /               ext4            rw,relatime     0 1
+# swap
+UUID=f8ed43fe-f015-45a5-8f0c-4e19182fb3f0       none            swap            defaults        0 0
 
-# /dev/sda1
-UUID=dde79799-fcc6-47c2-ab2a-095ee397bb94       none            swap            defaults        0 0
+# /
+UUID=d4306be6-5ada-47a2-8174-d5e6b8174aaa       /               ext4            rw,relatime     0 1
 
 ----------------------------------------------------------------------------------------------------------------------
 // Fstab SWAP-файла
@@ -301,7 +300,7 @@ ff02::2         ip6-allrouters
 ff02::3         ip6-allhosts
 
 // Настройка часового пояса
-nano /mnt/etc/adjtime
+sudo nano /mnt/etc/adjtime
 0.0 0 0.0
 0
 LOCAL
@@ -381,8 +380,6 @@ Asia - Yakaterinburg
 Азия - Екатеринбург
 
 // Установить дату время
-timedatectl
-timedatectl set-time "06:23:00"
 date
 date -s 20:33
 
@@ -397,8 +394,8 @@ ru_RU.UTF-8                                         выбор локали по
 
 // Консоль
 apt install console-setup
-Other  - Russian - Russian - Control+Shift - No temporary switch -           The default for the keyboard layout - No compose key
-Другая - Русская - Русская - Caps Lock -     нет временного переключателя -  Раскладка клавиатуры по умолчанию -   Нет составной клавиши
+Russian - Russian - Caps Lock
+Русская - Русская - Caps Lock
 dpkg-reconfigure console-setup
 UTF-8                                                               зададим кодировку консоли
 . Combinet        - Latin;     Slavic Cyrillic;      Greek          используемые наборы символов
@@ -407,18 +404,14 @@ Terminus                                                            исполь
 8x14                                                                размер
 
 dpkg-reconfigure keyboard-configuration
-Generik 105-key PC         Обычная 105-клавишная                    тип клавиатуры
-Другая
-Страна - Русская и Раскладка - Русская
-нет временного переключателя
-Раскладка клавиатуры по умолчанию
-Нет составной клавиши
+Generik 105-key PC - Russian - Caps Lock - No temporary switch -           The default for the keyboard layout - No compose key
+Обычная 105-клавиш - Русская - Caps Lock - нет временного переключателя -  Раскладка клавиатуры по умолчанию -   Нет составной клавиши
 
 // Активация сглаживания шрифтов
 apt install fontconfig-config
 dpkg-reconfigure fontconfig-config
-Native (Autuhintig)       - Full-Medium -  Always - no 
-Родной (Автохинтирование) - Полное      -  Всегда - Нет
+Native  -  Full-Medium  -  Always  -  no 
+Родной  -  Полное       -  Всегда  -  Нет
 
 -----------------------------------------------------УСТАНОВКА СОФТА ЧЕРУТ-------------------------------------
 
@@ -429,7 +422,7 @@ apt install linux-image-amd64 linux-headers-amd64
 apt install intel-microcode gpm build-essential
 
 // Wi-Fi
-apt install iw network-manager wget
+apt install iw connman wget
 
 // Утилиты
 apt install grub-pc sudo bash-completion mc
@@ -492,10 +485,10 @@ update-grub
 
 exit
 
-
 cp ~.bashrc /mnt/home/vyga
 cp .bash_aliases /mnt/home/vyga
 cp debian.mx /mnt/home/vyga
+cp guide.mx
 
 -------------------------------------------------------------------------------------------------------------------------
 
@@ -503,9 +496,8 @@ sudo umount -R /mnt
 
 ------------------------------------------------------ ЗАПИСАТЬ В ТЕТРАДЬ-------------------------------------------------------
 
-gpm -m /dev/input/mice -t exps2
 sudo mount /dev/sda3 /mnt
-nano debian.mx
+nano debian.mx  guide.mx
 
 -------------------------------------------------------ДРАЙВЕР WI-FI USB--------------------------------------------------------
 
@@ -520,23 +512,21 @@ trace_clock=local
 sudo nano /etc/modprobe.d/blacklist-rtl8xxxu.conf
 blacklist rtl8xxxu
 
-cd /mnt/debian/rtl8192eu-linux
+uname -r
+cd prg/rtl8192eu-linux
 make
-uname -r          6.12.94+deb13-amd64
-sudo modinfo ./8192eu.ko | grep vermagic:
-sudo mkdir -v /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
-sudo cp -v 8192eu.ko /usr/lib/modules/6.12.94+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
-
+sudo mkdir -v /usr/lib/modules/6.12.100+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo cp -v 8192eu.ko /usr/lib/modules/6.12.100+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
 // Обновим список зависимостей
 sudo depmod -a
 sudo modinfo 8192eu | grep vermagic:
 
-systemctl status NetworkManager.service
-systemctl enable NetworkManager.service                                 Включить NetworkManager
+systemctl status connman.service
+systemctl enable connman.service                                 Включить ConnMan
 
 cd ~
 sudo umount /mnt
-systemctl reboot
+shutdown -h now      Ctrl+Alt+Delete
 
 ---------------------------------------------------------------------------------------------------------------------------------
 // Установка драйвера wi-fi usb
@@ -609,7 +599,7 @@ sudo dkms remove -m rtl8192eu -v 1.0 --all
 sudo dkms remove rtl8192eu/1.0 --all
 
 --------------------------------------------------------------WI-FI------------------------------------------------------------
-
+// Network Manager
 sudo iw dev
 nmcli general status
 nmcli device wifi list
@@ -622,6 +612,27 @@ nmcli radio wifi off
 nmcli device wifi connect точка password пароль name точка
 nmcli device wifi connect "точка с пробелом" password пароль name "точка с пробелом"
 sudo iw dev wlxa0a3f0d1e106 link
+
+----------------------------------------------------------ConnMan---------------------------------------------------------------
+
+sudo iw dev
+connmanctl enable wifi
+connmanctl technologies               Powered = True
+connmanctl scan wifi
+connmanctl services
+
+connmanctl
+connmanctl> agent on
+connmanctl> connect wifi_we54yt6ygg_managed_psk
+Passphrase? 
+connmanctl> quit
+
+connmanctl disconnect wifi_we54yt6ygg_managed_psk             отключить точку
+connmanctl connect wifi_we54yt6ygg_managed_psk                подключить точку
+connmanctl config wifi_we54yt6ygg_managed_psk --remove        удалить конфиг точки
+Профили хранятся в /var/lib/connman/
+ls /var/lib/connman
+sudo rm /var/lib/connman/<имя_файла_сервиса>
 
 ------------------------------------------------------------XORG----------------------------------------------------
 
@@ -636,12 +647,11 @@ sudo apt full-upgrade
 
 // Xorg
 sudo apt install xserver-xorg-core x11-xserver-utils
-sudo apt install x11-xkb-utils
 sudo apt install xserver-xorg-video-nouveau
 sudo apt install xinit
 
 // Ставим иксы
-sudo apt install xdm fluxbox xfce4-terminal mousepad network-manager-gnome
+sudo apt install xdm fluxbox lxterminal l3afpad connman-gtk
 cp -v /home/vyga/doc/debian/.fluxbox /home/vyga
 
 ------------------------------------------------------------XDM------------------------------------------------------
@@ -735,9 +745,13 @@ sudo apt install ./deb-multimedia-keyring_2024.9.1_all.deb
 sudo apt update
 sudo apt full-upgrade
 
+// Polkit
+sudo apt install polkitd lxpolkit pkexec
+
 -----------------------------------------------------------WineHQ---------------------------------------------------
 // Ставим Wine
-https://www.winehq.org
+
+// https://www.winehq.org
 https://winehq.org.ru
 https://wiki.winehq.org/Debian
 // Включите 32-разрядную архитектуру
@@ -761,13 +775,6 @@ sudo apt update
 sudo apt install --install-recommends winehq-stable
 winecfg
 
-// MX
-winehq-staging wine-staging wine-staging-amd64 wine-staging-i386 wine-gecko2.47.4 wine-mono10.3.0
-sudo apt install 
-wine-staging - wine-staging-amd64 - wine-staging-i386 - wine-mono10.3.0      
-winehq-staging - wine-gecko2.47.4
-winecfg
-
 // Debian
 https://hackware.ru/?p=13977
 sudo dpkg --add-architecture i386
@@ -777,18 +784,20 @@ winecfg
 --------------------------------------------------------------СОФТ--------------------------------------------------------------
 
 // Утилиты консоли
-sudo apt install pkexec usbutils pciutils ncal htop zbar-tools man-db manpages manpages-ru   ?btop
+sudo apt install usbutils pciutils ncal htop btop zbar-tools man-db manpages manpages-ru bc
 sudo apt install unrar p7zip scrot sdcv fdupes e2fsprogs dosfstools exfatprogs ntfs-3g testdisk debootstrap
 sudo apt install apt-file
 sudo apt-file update
 apt-file search ИМЯ-ФАЙЛА
 
 // Иксовый софт
-sudo apt install gnote evince foliate cherrytree galculator geany geany-plugin-spellcheck
-sudo apt install eog libavif-gdk-pixbuf
-sudo apt install thunar thunar-archive-plugin gtkhash gvfs gvfs-backends gvfs-fuse udisks2 libmtp9
-sudo apt install xarchiver gsimplecal lxappearance font-viewer xfce4-appfinder gnome-system-monitor
-sudo apt install doublecmd-gtk doublecmd-help-ru
+sudo apt install gnote evince foliate cherrytree galculator geany geany-plugin-spellcheck gpicview  ?libavif-gdk-pixbuf?
+
+sudo apt install pcmanfm gtkhash gvfs gvfs-backends gvfs-fuse udisks2 libmtp9 libfuse2t64
+wget https://mirror.yandex.ru/debian/pool/main/b/bulky/bulky_4.2+ds-1_all.deb
+sudo apt install ./bulky_4.2+ds-1_all.deb
+
+sudo apt install xarchiver gsimplecal lxappearance font-viewer lxtask meld
 
 // Медиа
 sudo apt install lame ffmpeg mpv id3v2 mp3gain mediainfo mediainfo-gui recordmydesktop
@@ -796,8 +805,11 @@ sudo apt install alsa-utils pulseaudio pulseaudio-utils volumeicon-alsa pavucont
 sudo apt install rhvoice rhvoice-russian
 
 // Inet
-sudo apt install firefox firefox-l10n-xpi-ru transmission-gtk thunderbird thunderbird-l10n-ru palemoon
-sudo apt install git curl links yt-dlp aria2 gnome-maps
+sudo apt install firefox firefox-l10n-xpi-ru transmission-gtk thunderbird thunderbird-l10n-ru      claws-mail ungoogled-chromium
+sudo apt install git curl links yt-dlp aria2 netsurf-gtk gnome-maps
+
+настройка netsurf
+View - Save Window Size  Сохранить положение и размеры окна
 
 // Русификация Firefox
 Edit - Setting - Languages - Browser language - Preferred language - Русский
@@ -806,8 +818,10 @@ wget https://sourceforge.net/projects/sparkylinux/files/repo/pool/main/t/tor-bro
 sudo apt install ./tor-browser_14.5.4~repack0_amd64.deb
 
 // Office
-sudo apt install pass imagemagick mtpaint zathura zathura-djvu 
+sudo apt install pass imagemagick mtpaint zathura zathura-djvu mupdf pdfgrep xchm
 sudo apt install libreoffice-writer libreoffice-calc libreoffice-l10n-ru libreoffice-help-ru libreoffice-gtk3
+
+sudo apt install doublecmd-gtk doublecmd-help-ru
 
 // Тема Иконки
 git clone https://github.com/godlyranchdressing/Minwaita
@@ -817,9 +831,11 @@ git clone https://github.com/numixproject/numix-icon-theme
 sudo apt install fonts-cantarell fonts-noto-color-emoji fonts-terminus fonts-font-awesome
 git clone https://github.com/adobe-fonts/source-code-pro
 
+// Hack
+sudo apt install aircrack-ng
 --------------------------------------------------------------------------------------------------------
 
-// Монтирование thunar в media
+// Монтирование pcmanfm в media
 sudo mkdir /media
 sudo nano /etc/udev/rules.d/99-udisks2.rules
 # UDISKS_FILESYSTEM_SHARED
@@ -827,6 +843,61 @@ sudo nano /etc/udev/rules.d/99-udisks2.rules
 # ==0: mount filesystem to a private directory (/run/media/$USER/VolumeName)
 # See udisks(8)
 ENV{ID_FS_USAGE}=="filesystem|other|crypto", ENV{UDISKS_FILESYSTEM_SHARED}="1"
+
+// pkexec PCManFM
+sudo nano /usr/share/polkit-1/actions/org.lxde.pcmanfm.policy
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>PCManFM</vendor>
+  <icon_name>system-file-manager</icon_name>
+  <action id="org.lxde.pcmanfm">
+      
+    <description>Run PCManFM as root</description>
+    <description xml:lang="ru">Запустить PCManFM от sudo</description>
+    <message>Authentication to run PCManFM as root</message>   
+    <message xml:lang="ru">Для запуска PCManFM от sudo требуется аутентификация</message>
+
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/pcmanfm</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>
+
+
+// pkexec L3afpad
+sudo nano /usr/share/polkit-1/actions/org.l3afpad.policy
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "https://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>L3afpad</vendor>
+  <icon_name>l3afpad</icon_name>
+  <action id="org.l3afpad">
+
+    <description>Run L3afpad as root</description>
+    <description xml:lang="ru">Запустить l3afpad от sudo</description>
+    <message>Authentication is required to run l3afpad as root</message>
+    <message xml:lang="ru">Для запуска l3afpad от sudo требуется аутентификация</message>
+     
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/l3afpad</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+  </action>
+</policyconfig>
+
+// Отключить gpm
+systemctl status gpm.service
+sudo systemctl disable gpm.service
 
 
 // Установка sdcv stardict
@@ -957,6 +1028,12 @@ sudo chown -R vyga:vyga /home/vyga/.config
 /home/vyga/.config/doublecmd/doublecmd.xml
 /home/vyga/.wine/drive_c/Program Files/Balabolka/balabolka.pcfg
 
+/home/vyga/.config/doublecmd/doublecmd.xml
+/home/vyga/.config/doublecmd/extassoc.xml
+/home/vyga/.config/doublecmd/shortcuts.scf
+
+sudo chmod -R 700 ~/.password-store
+
 
 ------------------------------------------------------РАЗНОЕ-----------------------------------------------
 // Установка Firefox
@@ -975,16 +1052,21 @@ sudo apt install firefox firefox-l10n-ru
 
 # Установка Double Commander #
 sudo nano /etc/apt/sources.list
-deb http://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/ /
-curl -fsSL https://download.opensuse.org/repositories/home:Alexx2000/Debian_12/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_Alexx2000.gpg > /dev/null
+deb http://download.opensuse.org/repositories/home:/Alexx2000/Debian_13/ /
+curl -fsSL https://download.opensuse.org/repositories/home:Alexx2000/Debian_13/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/home_Alexx2000.gpg
 sudo apt update
 sudo apt install doublecmd-gtk doublecmd-plugins libunrar doublecmd-help-ru
 
-wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/all/doublecmd-common_1.1.26-0+svn764~testing_all.deb
-wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/amd64/doublecmd-plugins_1.1.26-0+svn764~testing_amd64.deb
-wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/amd64/libunrar_7.0.9-0_amd64.deb
-wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_12/amd64/doublecmd-gtk_1.1.26-0+svn764~testing_amd64.deb
-sudo apt install ./doublecmd-common_1.1.26-0+svn764~testing_all.deb
+https://download.opensuse.org/repositories/home:/Alexx2000/Debian_13/Release.key
+https://download.opensuse.org/repositories/home:/Alexx2000/Debian_13/Release.gpg
+
+https://download.opensuse.org/repositories/home:/Alexx2000/AppImage/doublecmd-gtk-0-Build1.4.glibc2.10-x86_64.AppImage
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_13/all/doublecmd-common_1.1.32-0+svn830~testing_all.deb
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_13/amd64/doublecmd-plugins_1.1.32-0+svn830~testing_amd64.deb
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_13/amd64/libunrar_7.1.10-0_amd64.deb
+wget https://download.opensuse.org/repositories/home:/Alexx2000/Debian_13/amd64/doublecmd-gtk_1.1.32-0+svn830~testing_amd64.deb
+sudo apt install ./doublecmd-common_1.1.32-0+svn830~testing_all.deb
+
 
 // Установка Календарь
 https://www.rainlendar.net/
@@ -1209,6 +1291,7 @@ https://mxrepo.com/mx/repo/pool/main/
 
 antiX
 https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/antix/bookworm/pool/main/
+https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/antix/bookworm/pool/main/z/zzzfm/
 
 kali
 https://kali.download/kali/pool/main/s/sakura/sakura_3.8.8-1_amd64.deb
@@ -1265,3 +1348,71 @@ systemctl disable xdm.service
 exit
 sudo umount -R /mnt
 
+-----------------------------------------------------FLATPAK--------------------------------------------------------
+https://wiki.debian.org/Flatpak
+https://flathub.org/
+
+// Установка Flatpak
+sudo apt install flatpak
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak --user update Перезапустите службу
+flatpak --version
+
+flatpak install flathub app.drey.EarTag
+flatpak run app.drey.EarTag
+
+flatpak remove --unused        Для удаления неиспользуемых сред
+flatpak remove --delete-data   Для очистки данных уже удалённых приложений
+
+Обратите внимание, что каталоги 
+'/var/lib/flatpak/exports/share'
+'/home/vyga/.local/share/flatpak/exports/share'
+не находятся по пути поиска, заданном переменной окружения XDG_DATA_DIRS,
+
+-----------------------------------------------------SNAP--------------------------------------------------------
+https://pingvinus.ru/note/snap
+
+// Установка Snap
+sudo apt install snapd           установить среду управления Snapd
+sudo snap install snap-store     графический интерфейс
+sudo snap install gimp           Установка пакетов
+snap refresh                     Обновление всех установленных пакетов
+snap refresh gimp                Обновление одного пакет
+snap remove gimp                 Удаление пакетов
+snap list                        Просмотр установленных пакетов
+snap find gimp                   Поиск пакетов
+snap info gimp                   Информация о пакете
+snap revert gimp                 Откат обновления
+snap disable gimp                Временно отключить пакет
+snap enable gimp                 сделать пакет доступным
+snap run gimp                    Запуск Snap-пакетов
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+alias mouse='gpm -m /dev/input/mice -t exps2'
+alias wifi='sudo iw dev wlxa0a3f0d1e106 link'
+alias sd='udisksctl power-off -b /dev/sdd'
+alias dat='udisksctl mount -t ntfs -b /dev/disk/by-uuid/5C1A45E91A45C12E'
+alias disk='udisksctl mount -b /dev/disk/by-uuid/bed21ad3-41f0-43c3-a6b8-c687dff6efe2'
+alias hdd='udisksctl mount -b /dev/disk/by-uuid/6a1e2a53-ef0b-4d5d-9e41-1ffc42e85804'
+alias sata='udisksctl mount -b /dev/disk/by-uuid/ae965a78-56f6-404c-b167-b229d1b8f2fb'
+alias aimp='find -iname "*.mp3" -execdir id3v2 -D {} \;'
+alias wavmp3='for i in *.wav; do lame -b 128 $i; done'
+alias txtwav='for i in *.txt; do RHVoice-test -p anna -r 90 -i $i -o $i.wav; done'
+alias ffmpg='for file in * ; do ffmpeg -i "$file" "${file%.*}.mp3"; done'
+alias nmu1='nmcli connection up "ASTRA 5G"'
+alias nmd1='nmcli connection down "ASTRA 5G"'
+alias nmu2='nmcli connection up is74_11'
+alias nmd2='nmcli connection down is74_11'
+alias nmu3='nmcli connection up Sacha'
+alias nmd3='nmcli connection down Sacha'
+alias ytb='yt-dlp -f 136+140'
+alias yta='yt-dlp -f 140'
+alias ytvk='yt-dlp -f url720'
+alias ytr='yt-dlp -f "[height=720]"'
+alias grep='grep --color=auto'
+alias ls='ls --color=auto'
+alias tmp='cd /media/sata/tmp'
+alias upd='sudo apt update'
+alias lst='apt list --upgradable'
+alias obn='sudo apt full-upgrade'

@@ -36,6 +36,7 @@ Mod4+h - Справка
 
 find -iname "*Поиск*"
 grep -r -i Поиск
+grep -r -i "export GTK_THEME"
 ls -l -R > WD
 dpkg-query -l > vygadebpac
 free -h
