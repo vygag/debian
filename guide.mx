@@ -1,0 +1,286 @@
+lsblk
+
+sdb      8:16   0 465,8G  0 disk 
+├─sdb1   8:17   0     5G  0 part 
+├─sdb2   8:18   0    40G  0 part 
+└─sdb3   8:19   0 420,8G  0 part
+
+// sdb1 swap
+// sdb2 /
+
+// Форматирования раздела подкачки
+sudo mkswap /dev/sdb1                      UUID=f8ed43fe-f015-45a5-8f0c-4e19182fb3f0
+// Форматирования раздела корень
+sudo mkfs.ext4 /dev/sdb2                   UUID: d4306be6-5ada-47a2-8174-d5e6b8174aaa
+y
+// Монтирование разделов
+sudo swapon /dev/sdb1
+sudo mount /dev/sdb2 /mnt
+
+sudo debootstrap --arch amd64 trixie /mnt https://mirror.yandex.ru/debian
+
+sudo mount --bind /dev /mnt/dev
+sudo mount --bind /proc /mnt/proc
+sudo mount --bind /sys /mnt/sys
+sudo mount --rbind /dev/pts /mnt/dev/pts
+
+sudo nano /mnt/etc/fstab
+
+# swap
+UUID=f8ed43fe-f015-45a5-8f0c-4e19182fb3f0       none            swap            defaults        0 0
+
+# /
+UUID=d4306be6-5ada-47a2-8174-d5e6b8174aaa       /               ext4            rw,relatime     0 1
+
+
+sudo nano /mnt/etc/network/interfaces
+auto lo
+iface lo inet loopback
+
+sudo nano /mnt/etc/hostname
+debian
+
+sudo nano /mnt/etc/hosts
+127.0.0.1       localhost
+127.0.1.1       debian
+::1             localhost ip6-localhost ip6-loopback
+
+fe00::0         ip6-localnet
+ff00::0         ip6-mcastprefix
+ff02::1         ip6-allnodes
+ff02::2         ip6-allrouters
+ff02::3         ip6-allhosts
+
+// Настройка часового пояса
+sudo nano /mnt/etc/adjtime
+0.0 0 0.0
+0
+LOCAL
+
+sudo nano /mnt/etc/apt/sources.list
+
+deb https://mirror.yandex.ru/debian trixie main contrib non-free non-free-firmware
+deb https://mirror.yandex.ru/debian-security trixie-security main contrib non-free non-free-firmware
+deb https://mirror.yandex.ru/debian trixie-updates contrib main non-free non-free-firmware
+#deb https://mirror.yandex.ru/debian trixie-backports main contrib non-free non-free-firmware
+#deb https://mirror.yandex.ru/debian-multimedia trixie main non-free
+#deb https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/mx/repo/ trixie main non-free
+
+sudo chroot /mnt
+
+// Установить часовой пояс
+dpkg-reconfigure tzdata
+Asia - Yakaterinburg
+Азия - Екатеринбург
+
+// Установить дату время
+date
+date -s 20:33
+
+apt update
+
+// Установка и настройка локализации
+apt install locales
+dpkg-reconfigure locales
+en_US.UTF-8 UTF-8
+ru_RU.UTF-8 UTF-8
+ru_RU.UTF-8                                         выбор локали по умолчанию
+
+// Консоль
+apt install console-setup
+Russian - Russian - Caps Lock
+Русская - Русская - Caps Lock
+dpkg-reconfigure console-setup
+UTF-8                                                               зададим кодировку консоли
+. Combinet        - Latin;     Slavic Cyrillic;      Greek          используемые наборы символов
+. Комбинированный - Латинский; Славянская кириллица; греческий
+Terminus                                                            используемый шрифт
+8x14                                                                размер
+
+dpkg-reconfigure keyboard-configuration
+Generik 105-key PC - Russian - Caps Lock - No temporary switch -           The default for the keyboard layout - No compose key
+Обычная 105-клавиш - Русская - Caps Lock - нет временного переключателя -  Раскладка клавиатуры по умолчанию -   Нет составной клавиши
+
+// Активация сглаживания шрифтов
+apt install fontconfig-config
+dpkg-reconfigure fontconfig-config
+Autuhintig         (Native)   - Full-Medium  -  Always  -  no 
+Автохинтирование   (Родной)   - Полное       -  Всегда  -  Нет
+
+// Ядро
+apt install linux-image-amd64 linux-headers-amd64
+
+// Прошивки
+apt install intel-microcode gpm build-essential
+
+// Wi-Fi
+apt install iw connman wget
+
+// Утилиты
+apt install grub-pc sudo bash-completion mc
+
+// Добавим нового пользователя
+useradd -m -G sudo -s /bin/bash -U vyga
+groups vyga
+
+// Задать пароль
+passwd vyga
+
+// visudo
+EDITOR=nano visudo
+// показывать звёздочки во время ввода пароля sudo
+Defaults        env_reset,pwfeedback
+Defaults        secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+// права root для группы wheel
+%sudo ALL=(ALL:ALL) ALL
+
+nano /etc/default/grub
+GRUB_CMDLINE_LINUX_DEFAULT=""
+GRUB_BACKGROUND=0
+
+nano /etc/grub.d/05_debian_theme
+# Set the traditional Debian blue theme.
+echo "${1}set menu_color_normal=white/black"
+echo "${1}set menu_color_highlight=black/light-gray"
+
+grub-install /dev/sdb
+update-grub
+
+exit
+
+cp ~.bashrc /mnt/home/vyga
+cp .bash_aliases /mnt/home/vyga
+cp debian.mx /mnt/home/vyga
+cp guide.mx
+
+nano debian.mx  guide.mx
+
+sudo nano /mnt/etc/modprobe.d/blacklist-rtl8xxxu.conf
+blacklist rtl8xxxu
+
+/mnt/home/vyga/prg
+git clone https://github.com/clnhub/rtl8192eu-linux
+CONFIG_WIFI_MONITOR = y  /rtl8192eu-linux/Makefile
+
+git clone https://github.com/Mange/rtl8192eu-linux-driver
+
+sudo umount -R /mnt
+
+-------------------------------------------------------ДРАЙВЕР WI-FI USB--------------------------------------------------------
+
+timedatectl
+sudo timedatectl set-time "08:01:36"
+// Отключить utc
+sudo timedatectl set-local-rtc 1
+
+uname -r
+cd prg/rtl8192eu-linux
+make
+sudo mkdir -v /usr/lib/modules/6.12.100+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo cp -v 8192eu.ko /usr/lib/modules/6.12.100+deb13-amd64/kernel/drivers/net/wireless/realtek/rtlwifi/rtl8192eu
+sudo depmod -a
+shutdown -h now      Ctrl+Alt+Delete
+
+----------------------------------------------------------ConnMan---------------------------------------------------------------
+
+sudo iw dev
+connmanctl enable wifi
+connmanctl technologies               Powered = True
+connmanctl scan wifi
+connmanctl services
+
+connmanctl
+connmanctl> agent on
+connmanctl> connect wifi_a0a3f0d1e1_536163_managed_psk
+Passphrase? 
+connmanctl> quit
+
+connmanctl disconnect wifi_a0a3f0d1e1_536163_managed_psk             отключить точку
+connmanctl connect wifi_a0a3f0d1e1_536163_managed_psk                подключить точку
+connmanctl config wifi_a0a3f0d1e1_536163_managed_psk --remove        удалить конфиг точки
+Профили хранятся в /var/lib/connman/
+ls /var/lib/connman
+sudo rm /var/lib/connman/<имя_файла_сервиса>
+
+------------------------------------------------------------XORG----------------------------------------------------
+
+// Подключить репозиторий MX
+sudo nano /etc/apt/sources.list
+deb https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/mx/repo/ trixie main non-free
+cd prg
+wget https://mirror.yandex.ru/mirrors/MX-Linux/MX-Packages/mx/repo/pool/main/m/mx25-archive-keyring/mx25-archive-keyring_2025.03_all.deb
+sudo apt install ./mx25-archive-keyring_2025.03_all.deb
+sudo apt update
+sudo apt full-upgrade
+
+// Xorg
+sudo apt install xserver-xorg-core x11-xserver-utils
+sudo apt install xserver-xorg-video-nouveau
+sudo apt install xinit
+
+// Ставим иксы
+sudo apt install xdm fluxbox lxterminal l3afpad connman-gtk
+cp -v /home/vyga/doc/debian/.fluxbox /home/vyga
+
+------------------------------------------------------------XDM------------------------------------------------------
+// Настройка xdm
+sudo nano /etc/X11/xdm/Xresources
+###config###
+
+xlogin.Login.useShape           false
+xlogin.Login.x:                 660
+xlogin.Login.y:                 400
+xlogin.Login.width:             600
+xlogin.Login.height:            300
+xlogin.Login.foreground:        white
+xlogin.Login.face:              terminus-18
+xlogin.Login.greeting:          Welcome to Debian Trixi
+xlogin.Login.greetFace:         terminus-24
+xlogin.Login.greetColor:        darkred
+xlogin.Login.echoPasswd:        true
+xlogin.Login.namePrompt:        Login:
+xlogin.Login.passwdPrompt:      Password:
+xlogin.Login.promptFace:        terminus-18
+xlogin.Login.promptColor:       white
+xlogin.Login.fail:              Login incorrect
+xlogin.Login.failFace:          terminus-18
+xlogin.Login.failColor:         red
+xlogin.Login.failTimeout:       5
+xlogin.Login.hiColor:           #4f6f55
+xlogin.Login.shdColor:          #4f6f55
+xlogin.Login.frameWidth:        1
+xlogin.Login.innerFrameWidth:   1
+xlogin.Login.sepWidth:          1
+xlogin*background:              black
+
+-----------------------------------------------------------FLUXBOX----------------------------------------------------
+// Подключить репу Multimedia //
+sudo nano /etc/apt/sources.list
+deb https://mirror.yandex.ru/debian-multimedia trixie main non-free
+
+cd prg
+wget https://mirror.yandex.ru/debian-multimedia/pool/main/d/deb-multimedia-keyring/deb-multimedia-keyring_2024.9.1_all.deb
+sudo apt install ./deb-multimedia-keyring_2024.9.1_all.deb
+sudo apt update
+sudo apt full-upgrade
+
+// Polkit
+sudo apt install polkitd lxpolkit pkexec
+
+-----------------------------------------------------------WineHQ---------------------------------------------------
+// Ставим Wine
+
+// https://www.winehq.org
+https://winehq.org.ru
+https://wiki.winehq.org/Debian
+// Включите 32-разрядную архитектуру
+sudo dpkg --add-architecture i386
+dpkg --print-foreign-architectures
+// Загрузите и добавьте ключ к репозиторию
+sudo mkdir -pm755 /etc/apt/keyrings
+wget -O - https://dl.winehq.org/wine-builds/winehq.key | sudo gpg --dearmor -o /etc/apt/keyrings/winehq-archive.key -
+// Добавьте репозиторий
+sudo wget -NP /etc/apt/sources.list.d/ https://dl.winehq.org/wine-builds/debian/dists/trixie/winehq-trixie.sources
+sudo apt update
+sudo apt install --install-recommends winehq-stable
+winecfg
