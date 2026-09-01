@@ -128,10 +128,8 @@ sudo dd if=/dev/zero of=/dev/sdd bs=1M count=1
 // Записать образ на флэшку
 sudo dd if=debian-live-13.5.0-amd64-lxde.iso of=/dev/sdd
 
-xorriso growisofs wodim
-xorriso -as cdrecord -v dev=/dev/sr0 -eject debian-live-13.5.0-amd64-lxde.iso
-growisofs -dvd-compat -Z /dev/sr0=debian-live-13.5.0-amd64-lxde.iso
-wodim -v dev=/dev/sr0 -eject -sao debian-live-13.5.0-amd64-lxde.iso
+sudo wodim -eject -tao -v speed=8 dev=/dev/sr0 -data debian-live-13.5.0-amd64-lxde.iso
+sudo growisofs -dvd-compat -Z /dev/sr0=debian-live-13.5.0-amd64-lxde.iso
 
 ------------------------------------------------ПОДГОТОВКА К УСТАНОВКЕ------------------------------------------------------------
 
@@ -803,6 +801,9 @@ sudo apt install xarchiver gsimplecal lxappearance font-viewer lxtask meld
 sudo apt install lame ffmpeg mpv id3v2 mp3gain mediainfo mediainfo-gui recordmydesktop
 sudo apt install alsa-utils pulseaudio pulseaudio-utils volumeicon-alsa pavucontrol handbrake-gtk
 sudo apt install rhvoice rhvoice-russian
+
+// CD DVD
+sudo apt install genisoimage wodim
 
 // Inet
 sudo apt install firefox firefox-l10n-xpi-ru transmission-gtk thunderbird thunderbird-l10n-ru      claws-mail ungoogled-chromium

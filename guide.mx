@@ -104,8 +104,8 @@ Generik 105-key PC - Russian - Caps Lock - No temporary switch -           The d
 // Активация сглаживания шрифтов
 apt install fontconfig-config
 dpkg-reconfigure fontconfig-config
-Autuhintig         (Native)   - Full-Medium  -  Always  -  no 
-Автохинтирование   (Родной)   - Полное       -  Всегда  -  Нет
+Native   - Full-Medium  -  Always  -  no 
+Родной   - Полное       -  Всегда  -  Нет
 
 // Ядро
 apt install linux-image-amd64 linux-headers-amd64
